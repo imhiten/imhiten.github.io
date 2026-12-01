@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiten Bathla — CV</title>
+<meta name="description" content="CV of Hiten Bathla, video editor and Editing Lead at OpraahFX. Samsung, ChatGPT, Google and India's biggest creators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same design tokens as index.html — change them there and here together */
+:root{--bg:#f0ede6;--ink:#131211;--mute:#5d594f;--line:#d6d2c6;--acc:#c0391b;--px:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
+a:hover{border-color:var(--acc)}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.lbl{display:block;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+em{font-style:italic;color:var(--acc)}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--px);border-bottom:1px solid var(--line)}
+.bar a{border:0;font-size:13px;color:var(--mute)}
+.bar a:hover{color:var(--ink)}
+.btn{font:500 13px Inter,sans-serif;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+
+.page{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,88px) var(--px) 96px}
+
+/* header */
+header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--ink)}
+h1{font-size:clamp(56px,10vw,128px);line-height:.88;letter-spacing:-.02em}
+.role{margin-top:18px;font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.contact{text-align:right;font-size:14px;line-height:1.9}
+.contact a{white-space:nowrap}
+
+/* body grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(32px,6vw,88px);padding-top:48px}
+section+section{margin-top:44px}
+h2{margin-bottom:18px}
+aside .group+.group{margin-top:20px}
+aside h3{font-size:13px;font-weight:600;margin-bottom:4px}
+aside p{font-size:14px;color:var(--mute)}
+.about p{font-size:clamp(19px,1.9vw,23px);line-height:1.45;font-family:'Instrument Serif',Georgia,serif}
+.about p+p{margin-top:14px}
+
+.job{padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.jhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.jhead h3{font-size:clamp(28px,3vw,36px);line-height:1.05}
+.when{font-size:13px;color:var(--mute);white-space:nowrap}
+.job>p{color:var(--mute);margin-bottom:16px}
+.job ul{list-style:none}
+.job li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative}
+.job li::before{content:'';position:absolute;left:0;top:22px;width:10px;height:1px;background:var(--acc)}
+.job li b{font-weight:600}
+.stat{font-weight:600;color:var(--ink)}
+
+.edu div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.edu div span:last-child{color:var(--mute);white-space:nowrap}
+
+@media(max-width:820px){
+ header{grid-template-columns:1fr}
+ .contact{text-align:left}
+ .grid{grid-template-columns:1fr}
+ aside{order:2}
+}
+
+/* Print / Save as PDF: A4, no top bar, tighter spacing */
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+ body{background:#fff;font-size:10.5pt}
+ .bar{display:none}
+ .page{padding:0;max-width:none}
+ header{padding-bottom:18px}
+ h1{font-size:52pt}
+ .role{font-size:17pt;margin-top:8px}
+ .contact{font-size:9.5pt}
+ a{border:0}
+ .grid{grid-template-columns:1fr 2.2fr;gap:28px;padding-top:20px}
+ section+section{margin-top:22px}
+ h2{margin-bottom:10px}
+ .about p{font-size:12.5pt}
+ .job{padding:14px 0;break-inside:auto}
+ .job li{padding:6px 0 6px 18px;break-inside:avoid}
+ .job li::before{top:13px}
+ .jhead h3{font-size:20pt}
+ aside p{font-size:9.5pt}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+ <a href="index.html">← Back to portfolio</a>
+ <button class="btn" onclick="window.print()">Save as PDF</button>
+</div>
+
+<main class="page">
+
+ <header>
+  <div>
+   <h1 class="serif">Hiten<br>Bathla<em>.</em></h1>
+   <p class="role serif">Video editor, editing lead &amp; <em>AI</em> creator</p>
+  </div>
+  <div class="contact">
+   <span class="lbl">Contact</span>
+   <a href="mailto:im.hiten1@gmail.com">im.hiten1@gmail.com</a><br>
+   <a href="https://www.instagram.com/im.hiten/" target="_blank" rel="noopener">instagram.com/im.hiten</a><br>
+   <a href="https://www.linkedin.com/in/hiten-bathla-003803296/" target="_blank" rel="noopener">linkedin.com/in/hiten-bathla</a><br>
+   <span>Delhi NCR, India</span>
+  </div>
+ </header>
+
+ <div class="grid">
+
+  <aside>
+   <section>
+    <h2 class="lbl">Skills</h2>
+    <div class="group"><h3>AI video &amp; tools</h3><p>Higgsfield, Veo 3, Kling AI, Seedance, Runway ML, GPT-4o, Sora, HeyGen, ElevenLabs, prompt engineering</p></div>
+    <div class="group"><h3>Editing &amp; post-production</h3><p>Premiere Pro, After Effects, Final Cut Pro, DaVinci Resolve, color grading, motion graphics</p></div>
+    <div class="group"><h3>Creative direction</h3><p>Storyboarding, visual storytelling, concept development, brand-aligned execution</p></div>
+    <div class="group"><h3>Cinematography &amp; photography</h3><p>Camera operation, framing, lighting and composition for video and photo shoots</p></div>
+    <div class="group"><h3>Campaigns</h3><p>End-to-end campaign management, creator coordination, social strategy, client communication</p></div>
+    <div class="group"><h3>Team &amp; project management</h3><p>Leading editing teams of 10–15, intern management, production planning, on-time delivery</p></div>
+   </section>
+
+   <section class="edu">
+    <h2 class="lbl">Education</h2>
+    <div><span>Delhi University</span><span>2023 – 2027</span></div>
+    <div><span>Bhai Parmanand Vidya Mandir<br>Class XII, Commerce</span><span>2023</span></div>
+   </section>
+  </aside>
+
+  <div>
+   <section class="about">
+    <h2 class="lbl">About</h2>
+    <p>Video editor and content producer with six years across editing, cinematography and visual storytelling. I take a concept from brief to a finished edit, including fully AI-generated video built from scratch.</p>
+    <p>Beyond the timeline, I lead campaigns end to end: client communication, shoot planning, team coordination and delivery. I care about content that works for the audience it's made for, not only content that looks good.</p>
+   </section>
+
+   <section>
+    <h2 class="lbl">Experience</h2>
+
+    <article class="job">
+     <div class="jhead"><h3 class="serif">Editing Lead, OpraahFX</h3><span class="when">2024 – Present</span></div>
+     <p>Joined as a video editor and grew into Editing Lead, owning post-production from creative brief and shoot coordination to team management, QC and final delivery across OP Gaming, OP Cap, OP Glam and Oh So Funny. Branded content for Sourav Joshi, Mythpat, GamerFleet, Slayy Point and Techno Gamerz.</p>
+     <ul>
+      <li><b>Samsung</b> — End-to-end production across five flagship campaigns (Galaxy S25 Ultra, Z Fold 7, A57 5G, A56 5G, S26 Ultra), each with <span class="stat">50+ creators</span>. Editing Lead on Z Fold 7 and A57 5G, running teams of <span class="stat">10–15 editors</span>: workflows, QC and on-time delivery. Cut creator edits live at the S25 Ultra launch event while leading the team; work includes content featuring Keerthy Suresh.</li>
+      <li><b>ChatGPT</b> — Led editing for a series of large-scale campaigns under OP Cap over <span class="stat">1.5 years</span>, generating <span class="stat">billions of cumulative views</span>. Built the editing team from the ground up: task allocation, workflow, QC and delivery.</li>
+      <li><b>Creators Rumble</b> — Full content production for OpraahFX's flagship Minecraft IP: trailers, promos and event creatives from pre-event through final broadcast.</li>
+      <li><b>Google</b> — Branded integrations including Mythpat × Google and Slayy Point × Google, balancing creator voice with brand precision.</li>
+     </ul>
+    </article>
+
+    <article class="job">
+     <div class="jhead"><h3 class="serif">Freelance Video Editor &amp; Producer</h3><span class="when">2020 – Present</span></div>
+     <ul>
+      <li><b>Craftshala</b> — End-to-end production and editing across YouTube and Instagram, growing the channel from <span class="stat">0 to 2.94M subscribers</span> on YouTube and <span class="stat">0 to 410K followers</span> on Instagram.</li>
+      <li><b>Sanskar Inframe</b> — Production and editing for fashion creator Sanskar Chourasiya's Instagram, growing the page from <span class="stat">70K to 420K followers</span>.</li>
+      <li><b>Simran Bathla</b> — All editing and content production for YouTube and Instagram, owning post-production end to end.</li>
+      <li><b>Other creators</b> — Kritids, Immunewolf, Gupshupp, Chef Chhaya and more, across YouTube, Instagram and short-form platforms.</li>
+     </ul>
+    </article>
+   </section>
+  </div>
+
+ </div>
+</main>
+</body>
+</html>
