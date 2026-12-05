@@ -77,17 +77,34 @@ nav .r{display:flex;gap:28px;font-size:14px;align-items:center}
 .hero .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(3.2rem,10.6vw,11.4rem);line-height:.9;letter-spacing:-.035em;margin:4vh 0 4.5vh}
 .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.22em}
-/* hero: viewfinder corners, timecode, and an optional portrait inside the headline */
+/* hero: optional portrait inside the headline */
 .hero{position:relative}
-.vf i{position:absolute;width:22px;height:22px;border:0 solid var(--ink);opacity:.28;pointer-events:none}
-.vf i:nth-child(1){top:92px;left:calc(var(--px) - 14px);border-top-width:1px;border-left-width:1px}
-.vf i:nth-child(2){top:92px;right:calc(var(--px) - 14px);border-top-width:1px;border-right-width:1px}
-.vf i:nth-child(3){bottom:18px;left:calc(var(--px) - 14px);border-bottom-width:1px;border-left-width:1px}
-.vf i:nth-child(4){bottom:18px;right:calc(var(--px) - 14px);border-bottom-width:1px;border-right-width:1px}
-.vf .cx{position:absolute;left:50%;top:44%;width:18px;height:18px;margin:-9px;opacity:.16;pointer-events:none}
-.vf .cx::before,.vf .cx::after{content:"";position:absolute;background:var(--ink)}.vf .cx::before{left:50%;top:0;bottom:0;width:1px}.vf .cx::after{top:50%;left:0;right:0;height:1px}
-.tcd{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.tcd b{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pl 1.6s infinite}
-@media(max-width:700px){.tcd,.vf .cx{display:none}.vf i:nth-child(1),.vf i:nth-child(2){top:80px}}
+/* hero: minimal 3D shapes in the empty space */
+.o3{position:absolute;pointer-events:none;z-index:0}
+.o3.sp{left:53%;top:12%;width:clamp(40px,4.6vw,74px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#f6dcd2 10%,#e8664a 42%,#a8321a 76%,#5e1a0c 100%);box-shadow:0 34px 40px -22px rgba(110,35,15,.55);animation:fl 8s ease-in-out infinite}
+.o3.rg{left:47%;top:57%;width:clamp(70px,7.4vw,124px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 40%,#7d776b 41%,#d9d4c8 47%,#fff 51%,#cbc5b8 56%,#6f695e 61%,transparent 62%);transform:perspective(600px) rotateX(64deg) rotateZ(0);animation:spin 14s linear infinite;filter:drop-shadow(0 18px 14px rgba(19,18,17,.22))}
+.o3.cp{left:34%;top:9%;width:clamp(22px,2.1vw,36px);height:clamp(60px,5.6vw,96px);border-radius:99px;background:linear-gradient(90deg,#3a3834,#8a857a 28%,#1d1c1a 62%,#0e0d0c);rotate:-28deg;box-shadow:12px 26px 30px -14px rgba(19,18,17,.4);animation:fl 9s ease-in-out -3s infinite}
+.o3.dt{left:63%;top:62%;width:clamp(12px,1.1vw,18px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a857a,#131211 70%);animation:fl 6s ease-in-out -2s infinite}
+@keyframes fl{50%{translate:0 -14px}}
+@keyframes spin{to{transform:perspective(600px) rotateX(64deg) rotateZ(360deg)}}
+@media(max-width:1099px){.o3.rg,.o3.cp{display:none}.o3.sp{left:auto;right:7%;top:96px;width:38px}.o3.dt{left:auto;right:24%;top:150px}}
+.hero>*:not(.o3){position:relative;z-index:1}.hero>.stk{position:absolute}
+/* hero: Hiten as an animated character, standing next to "creators." */
+h1{position:relative}
+.toon{position:absolute;left:0;top:0;height:1.02em;aspect-ratio:1;opacity:0;translate:-55% 0;scale:.55;transition:opacity .7s 1.15s,translate 1.3s cubic-bezier(.2,1.25,.3,1) 1.15s,scale 1.3s cubic-bezier(.2,1.25,.3,1) 1.15s}
+.ready .toon{opacity:1;translate:0 0;scale:1}
+.toon .tb{opacity:0}.ready .toon .tb{animation:tb 5s ease-in-out 2.4s infinite}
+.toon .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#dcd9d4;box-shadow:0 24px 44px -20px rgba(19,18,17,.5);animation:bob 6s ease-in-out infinite}
+.toon .ph img{width:100%;height:100%;object-fit:cover;display:block;scale:1.04;animation:kb 12s ease-in-out infinite alternate}
+.toon::before{content:"";position:absolute;inset:-7%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--acc) 70%,transparent);animation:spin2 24s linear infinite}
+.wv{position:absolute;right:-6%;bottom:2%;font-size:.26em;line-height:1;transform-origin:70% 80%;animation:wv 5s ease-in-out infinite}
+@keyframes bob{0%,100%{rotate:0deg;translate:0 0}30%{rotate:-3deg;translate:0 -3px}60%{rotate:2deg;translate:0 1px}}
+@keyframes kb{to{scale:1.1;translate:0 2%}}
+@keyframes spin2{to{rotate:360deg}}
+@keyframes wv{0%,58%,100%{rotate:0deg}64%{rotate:20deg}70%{rotate:-12deg}76%{rotate:18deg}82%{rotate:-8deg}90%{rotate:0deg}}
+.tb{position:absolute;left:84%;top:-18%;white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:max(11px,.085em);letter-spacing:.02em;line-height:1;background:var(--ink);color:var(--bg);padding:.7em 1em;border-radius:99px 99px 99px 4px;animation:tb 5s ease-in-out infinite}
+@keyframes tb{0%,55%,100%{opacity:0;translate:0 6px}62%,92%{opacity:1;translate:0 0}}
+@media(max-width:700px){.toon{height:1.75em}.tb{left:70%;top:-20%}}
 .me{display:inline-block;vertical-align:-.06em;height:.74em;aspect-ratio:1.45;margin:0 .1em;border-radius:99px;overflow:hidden;background:var(--line)}
 .me img,.me video{width:100%;height:100%;object-fit:cover;display:block}
 .ln>span{display:block;transform:translateY(110%);transition:transform 1.25s var(--e);transition-delay:calc(var(--i)*.1s)}
@@ -133,7 +150,7 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .reel-f::before{top:0;background:linear-gradient(#0e0d0c,transparent)}.reel-f::after{bottom:0;background:linear-gradient(transparent,#0e0d0c)}
 .reel-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--t,20%) + 22px) calc(var(--s,24%) + 24px);color:#fff;z-index:3;pointer-events:none}
 .reel-ui .top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#cfcac0}
-.reel-ui .big{font-family:'Newsreader','Instrument Serif',serif;font-size:clamp(2.2rem,6.5vw,7rem);line-height:.92;letter-spacing:-.02em;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*30px))}
+.reel-ui .big{font-family:'Newsreader','Instrument Serif',serif;font-size:clamp(3rem,9vw,10rem);line-height:.92;letter-spacing:-.02em;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*30px))}
 .reel-ui .big em{color:var(--acc2)}
 .reel-play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#ffffffeb;color:var(--ink);display:none;place-items:center;z-index:4;transition:transform .5s var(--e)}
 .has-reel .reel-play{display:grid}.reel-play:hover{transform:scale(1.1)}
@@ -211,6 +228,7 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .ros b{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.05;display:flex;align-items:center;gap:12px}
 .fc{width:1.25em;height:1.25em;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--line);vertical-align:middle}
 .ic small .fc{width:20px;height:20px;margin-right:8px;border:1px solid rgba(255,255,255,.5)}.ic small span:first-child{display:inline-flex;align-items:center}
+.lg{display:block;color:currentColor;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35));margin-bottom:.16em}.lg-samsung{width:clamp(200px,30vw,460px);margin-bottom:.05em;height:auto;aspect-ratio:24/3.8}.lg-openai{width:clamp(44px,5vw,76px);height:clamp(44px,5vw,76px)}
 .cf{display:block;width:clamp(48px,5.2vw,80px);height:clamp(48px,5.2vw,80px);border-radius:50%;object-fit:cover;margin-bottom:.12em;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .ros span{font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 @media(max-width:1000px){.ros{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.ros{grid-template-columns:1fr}}
@@ -336,7 +354,7 @@ a:hover>.ic .pb{opacity:1;scale:1}
 .res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
 .res div{padding:30px 26px 6px 0}.res div+div{padding-left:26px;border-left:1px solid var(--line)}
 .res b{display:block;font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(3rem,5.6vw,6rem);line-height:.9;letter-spacing:-.035em}
-.res b i{font-style:normal;color:var(--acc)}
+.res b i{font-style:normal;color:var(--acc)}.res b .cnt{display:inline;margin:0;font:inherit}
 .res span{display:block;margin-top:14px;font-weight:500;font-size:15px}
 .res p{margin-top:8px;color:var(--mute);font-size:14px;max-width:260px}
 .imp .sh p{font-size:14px}
@@ -422,9 +440,9 @@ a:hover>.ic .pb{opacity:1;scale:1}
 
 <main>
 <header class="hero px" id="top">
- <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="cx"></span></div>
- <div class="meta fade"><span class="lbl" id="kick">Video editor &amp; creative lead</span><span class="lbl tcd" aria-hidden="true"><b></b>Rec <span id="tcv">00:00:00:00</span></span><span class="lbl">Delhi NCR, India — <span id="clk">--:--</span> IST</span></div>
- <h1><span class="ln" style="--i:0"><span>The edit behind</span></span><span class="ln" style="--i:1"><span><em>India's</em> biggest</span></span><span class="ln" style="--i:2"><span>creators.</span></span></h1>
+ <span class="o3 sp" aria-hidden="true"></span><span class="o3 rg" aria-hidden="true"></span><span class="o3 cp" aria-hidden="true"></span><span class="o3 dt" aria-hidden="true"></span>
+ <div class="meta fade"><span class="lbl" id="kick">Video editor &amp; creative lead</span><span class="lbl">Delhi NCR, India</span></div>
+ <h1><span class="ln" style="--i:0"><span>The edit behind</span></span><span class="ln" style="--i:1"><span><em>India's</em> biggest</span></span><span class="ln" style="--i:2"><span>creators.</span></span><span class="toon" id="toon" aria-hidden="true"><span class="tb">Hi, I'm Hiten</span><span class="ph"><img src="me/hiten.jpg" alt="" width="480" height="480" decoding="async"></span><span class="wv">👋</span></span></h1>
  <div class="hrow fade">
   <div><p id="pitch"></p><div class="hcta"><a class="btn f" href="#work" data-to="#work" id="cta1">See the work</a><a class="btn" href="#contact" data-to="#contact" id="cta2">Work with me</a></div></div>
   <div class="who"><span class="lbl">Show me work for —</span><div class="chips" id="who"></div></div>
@@ -443,7 +461,7 @@ a:hover>.ic .pb{opacity:1;scale:1}
 
 <section class="reel" id="reel"><div class="reel-s">
  <div class="reel-f" id="reelf"><div class="mos" id="mos" aria-hidden="true"></div><div class="roll" id="roll" aria-hidden="true"></div></div>
- <div class="reel-ui"><div class="top"><span>The credits</span><span id="rcount">2023 — 2026</span></div><div class="big">Six years.<br><em>1,000+</em> edits.</div></div>
+ <div class="reel-ui"><div class="top"><span>The credits</span><span id="rcount">2023 — 2026</span></div><div class="big">Six years.<br><em><span id="rk">0</span>+</em> edits.</div></div>
  <button class="reel-play tri" id="reelp" aria-label="Play showreel"></button>
 </div></section>
 
@@ -531,6 +549,9 @@ const THUMBS='thumbs/';
 const PLAYER={'samsung-z-fold-7-campaign-2':'QsRgYSfAYtC','f1-x-samsung':'SLemf_-XHeM','anuj-rehan-x-samsung':'VV96GBbpQvW','samsung-z-fold-7-campaign-edit':'I8uXY2aInsi','pranav-x-chatgpt':'PQQ5sRkUyS6','hiten-x-chatgpt-2':'A6ug7_uRByS','sanskar-x-mens-jewellery':'HpozfJoAQq3','rayban-meta-x-opraah':'KXJUajYoEid','vietnam-offsite-edit':'Nh3g-FjYuGB','indian-hacker-onboarding-reel':'CJEMTBUjXWb','sanskar-fashion-reel2':'IbLfukC64X-','sourav-joshi-x-samsung':'LtHunVWMBg3','sanskars-fashion-reel':'P7qJvGLjdT-','amanjot-x-chatgpt':'HXkESXdvHcS','paps-reel-edit':'FUfBgdWVHpb','deepika-pilli-x-samsung':'4F6V5QUvbdM','ai-logo-reel':'GzXpLbIegjA','keerthy-suresh-x-samsung':'AIM8bXAzyfP','microdrama-ep2-opraahfx':'2HmTtcSzSRh','microdrama-ep1-opraahfx':'9JGd4uhkm6r','sanskar-outfits-walk':'VhrDPxzIe7A','dot-n-key-x-opraah':'LoqUHX3o7ge','iqoo-souravnama-intro':'VVi9QCaWLQT','opraah-x-christmas':'U9ZEa69QXsu','hiten-x-chatgpt-1':'BfJftfP6Etn','sanskar-x-seiko':'-o7UbbS4es_','sooneta-x-samsung':'D6tGyxGAsnX','sanskar-x-eid':'AnBKb2fFhow','simran-x-chatgpt':'APdWj_RiSLI','sourav-x-yt-fanfest':'ESP4e2U8BHm','opraah-x-swiss-beauty':'Ioo8PbSSnNI','opraah-x-bali':'9r-5uzB_N7E','womens-day':'TosQAX57UWC','techno-x-android-land':'Ti9LYpNk_S7','creators-rumble-opgamingin-ip-trailer-edit':'5UF6FGzybdc','creators-rumble-opgamingin-ip-teaser':'H2bHPoHKTdV','techno-gamerz-x-tumbad-reel-edit':'BCojmceditp','techno-gamerz-x-hp-omen-reel-edit':'R3qoXStTgtF','pranav-panpalia-mini-vlog-edit-part-3':'WAIzdIkFjmP','pranav-panpalia-mini-vlog-part-2':'3JrUWYWIEMU','trailer-edit-ohsofunnyin-launch':'IVF-MX9kvBC','owais-op-journey-reel-edit':'3rfCvdHqVxI','world-of-worship-wargaming-trailer-edit':'DAq-ELt3qsL','opcapin-launch-trailer-edit':'JyHUq3zhUTK','pranav-panpalia-mini-vlog-edit-ep-1':'7LwITndQMfr','homeys-ig-page-reel-edit':'59U_4Kn7vbs','immunewolf-ig-page-funny-reel-edit':'EI5o-WGus6j','15th-august-reel-edit-for-ohsofunnyin':'JeQxSA_Tbnh','aditya-bhalla-x-comet-reel-edit':'CgdjZRvTVf2','blur-x-opglamin-reel-edit':'GqX9uopy9fz','evaxfried-x-cocacola-reel-edit':'MSNfc4FBLwB','personal-work':'3vngaAFJuig','meesho-x-opglamin-reel-edit':'PRmQvsEX-pW','desigamers1-16-million-subscribers-reel-edit':'6kSerR_Ln5C','kamla-x-opgaming-creators-reel-edit':'5wRrUbg3y45','owais-op-reel-edit-part-3':'2qbroP-xQT3','owais-op-reel-edit-part-2':'TrKARwiVRcC','techno-gamerz-40-million-appreciation-reel-edit':'M4SZ5ojswfV','gamerfleet-x-world-of-warship-video-edit':'VivqQBSofDV','dhairya-x-opcapin-live-stream-highlight-edit':'H4I8bQahnSi','hr-lyricals-reel-edit':'CAuqMFbQi35','opglamin-sneaker-heads-reel-edit':'QGhXR_jUsXR','office-trip-highlight':'TmoyGzD7dfe','esha-gupta-reel-edit':'PrjyP8isWtn','youtube-fanfest-reel-edit-for-opglamin':'PNEnd5Yq4bs','opgaming-funny-reel-edit':'CfGxTemxIjd','aditya-bhalla-x-bata-branded-reel-edit':'UFycEGaBIRp','gaming-pc-reel-for-opgamingin':'CKdXg_Nc3sw','national-gaming-day-reel-for-opgamingin':'5mgWMn43YhL','opraahfx-x-meta-event-reel-edit':'8K3a75GNoaL','editing-random-frames':'GtTMyPLDE7N'};
 const WIDE='iqoo-souravnama-intro creators-rumble-opgamingin-ip-trailer-edit creators-rumble-opgamingin-ip-teaser trailer-edit-ohsofunnyin-launch world-of-worship-wargaming-trailer-edit opcapin-launch-trailer-edit gamerfleet-x-world-of-warship-video-edit'.split(' ');
 const CAT={B:'Brand',A:'AI',G:'Gaming',C:'Creator',F:'Lifestyle',L:'Launch',S:'Agency & social'};
+/* brand logos on case cards (Simple Icons outlines) */
+const LOGOS={samsung:['0 10.1 24 3.8','M19.8166 10.2808l.0459 2.6934h-.023l-.7793-2.6934h-1.2837v3.3925h.8481l-.0458-2.785h.023l.8366 2.785h1.2264v-3.3925zm-16.149 0l-.6418 3.427h.9284l.4699-3.1175h.0229l.4585 3.1174h.9169l-.6304-3.4269zm5.1805 0l-.424 2.6132h-.023l-.424-2.6132H6.5788l-.0688 3.427h.8596l.023-3.0832h.0114l.573 3.0831h.8711l.5731-3.083h.023l.0228 3.083h.8596l-.0802-3.4269zm-7.2664 2.4527c.0343.0802.0229.1949.0114.2522-.0229.1146-.1031.2292-.3324.2292-.2177 0-.3438-.126-.3438-.3095v-.3323H0v.2636c0 .7679.6074.9971 1.2493.9971.6189 0 1.1346-.2178 1.2149-.7794.0458-.298.0114-.4928 0-.5616-.1605-.722-1.467-.9283-1.5588-1.3295-.0114-.0688-.0114-.1375 0-.1834.023-.1146.1032-.2292.3095-.2292.2063 0 .321.126.321.3095v.2063h.8595v-.2407c0-.745-.6762-.8596-1.1576-.8596-.6074 0-1.1117.2063-1.2034.7564-.023.149-.0344.2866.0114.4585.1376.7106 1.364.9169 1.5358 1.3524m11.152 0c.0343.0803.0228.1834.0114.2522-.023.1146-.1032.2292-.3324.2292-.2178 0-.3438-.126-.3438-.3095v-.3323h-.917v.2636c0 .7564.596.9857 1.2379.9857.6189 0 1.1232-.2063 1.2034-.7794.0459-.298.0115-.4814 0-.5616-.1375-.7106-1.4327-.9284-1.5243-1.318-.0115-.0688-.0115-.1376 0-.1835.0229-.1146.1031-.2292.3094-.2292.1948 0 .321.126.321.3095v.2063h.848v-.2407c0-.745-.6647-.8596-1.146-.8596-.6075 0-1.1004.1948-1.192.7564-.023.149-.023.2866.0114.4585.1376.7106 1.341.9054 1.513 1.3524m2.8882.4585c.2407 0 .3094-.1605.3323-.2522.0115-.0343.0115-.0917.0115-.126v-2.533h.871v2.4642c0 .0688 0 .1948-.0114.2292-.0573.6419-.5616.8482-1.192.8482-.6303 0-1.1346-.2063-1.192-.8482 0-.0344-.0114-.1604-.0114-.2292v-2.4642h.871v2.533c0 .0458 0 .0916.0115.126 0 .0917.0688.2522.3095.2522m7.1518-.0344c.2522 0 .3324-.1605.3553-.2522.0115-.0343.0115-.0917.0115-.126v-.4929h-.3553v-.5043H24v.917c0 .0687 0 .1145-.0115.2292-.0573.6303-.596.8481-1.2034.8481-.6075 0-1.1461-.2178-1.2034-.8481-.0115-.1147-.0115-.1605-.0115-.2293v-1.444c0-.0574.0115-.172.0115-.2293.0802-.6419.596-.8482 1.2034-.8482s1.1347.2063 1.2034.8482c.0115.1031.0115.2292.0115.2292v.1146h-.8596v-.1948s0-.0803-.0115-.1261c-.0114-.0802-.0802-.2521-.3438-.2521-.2521 0-.321.1604-.3438.2521-.0115.0458-.0115.1032-.0115.1605v1.5702c0 .0458 0 .0916.0115.126 0 .0917.0917.2522.3323.2522'],openai:['0 0 24 24','M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z']};
+const logo=k=>LOGOS[k]?`<svg class="lg lg-${k}" viewBox="${LOGOS[k][0]}" aria-label="${k==='openai'?'ChatGPT':'Samsung'} logo" role="img"><path fill="currentColor" d="${LOGOS[k][1]}"/></svg>`:'';
 const PAL={B:['#1c2c45','#f0ede6'],A:['#2f3a2b','#e9eedc'],G:['#3a1712','#f3e6de'],C:['#d9cfbd','#1a1814'],F:['#5a2c45','#f6e7ee'],L:['#c0391b','#fff4ef'],S:['#bdb6a6','#1a1814']};
 // Videos that live on YouTube: slug → YouTube video ID. Cover and player both come from YouTube.
 const YT={'souravnama-private-jet':'dkCIRXcNVWc','souravnama-scuba-diving':'mYUWOxgCJPI','souravnama-giant-roti':'sc1pIsdFrOQ','souravnama-snow-pool':'x-FJL5cKiqA','souravnama-hotel-washroom':'bldxyrT37Bg','souravnama-bungee-jumping':'I6VhEvsMwC4','souravnama-wedding-location':'c0PPuJIE7J4','souravnama-jaisalmer':'TShjllewP8A'};
@@ -666,7 +687,7 @@ const face=(n,c='fc')=>FACES[n]?`<img class="${c}" src="${FACES[n]}" alt="" load
 const BRANDS=['Samsung','Realme','ChatGPT','Google','Prime Video','Spider-Man: Brand New Day','MARS Cosmetics','VIDA','YouTube','F1','Ray-Ban Meta','Meta','Coca-Cola','Seiko','Bata','HP Omen','iQOO','Meesho','Swiss Beauty','Dot & Key','Wargaming','YouTube FanFest'];
 const CREATORS=[['Techno Gamerz','Gaming','techno-gamerz-40-million-appreciation-reel-edit'],['Sourav Joshi','Vlogs','sourav-x-samsung-s25-gaming'],['Mythpat','Gaming','mythpat-x-samsung-nano-banana'],['Slayy Point','Entertainment','slayy-point-x-samsung-z-fold8'],['Avantika Bhatt','Lifestyle','avantika-x-mars-cosmetics'],['GamerFleet','Gaming','gamerfleet-x-world-of-warship-video-edit'],['Desigamers1','Gaming','desigamers1-16-million-subscribers-reel-edit'],['Keerthy Suresh','Film','keerthy-suresh-x-samsung'],['Janhvi Kapoor','Film','jahnvi-kapoor-magazine-cover'],['Esha Gupta','Film','esha-gupta-reel-edit'],['owais_op','Gaming','owais-op-journey-reel-edit'],['Anuj Rehan','Tech','anuj-rehan-x-samsung'],['Deepika Pilli','Entertainment','deepika-pilli-x-samsung'],['Pranav Panpalia','Vlogs','pranav-panpalia-mini-vlog-edit-ep-1'],['Aditya Bhalla','Lifestyle','aditya-bhalla-x-bata-branded-reel-edit'],['Sanskar','Fashion','sanskar-x-seiko'],['Evaxfried','Food','evaxfried-x-cocacola-reel-edit'],['Sooneta','Lifestyle','sooneta-x-samsung'],['Dhairya','Gaming','dhairya-x-opcapin-live-stream-highlight-edit'],['Kamla','Gaming','kamla-x-opgaming-creators-reel-edit'],['Amanjot','Creator','amanjot-x-chatgpt'],['Simran','Creator','simran-x-chatgpt'],['Hr_lyricals','Music','hr-lyricals-reel-edit']];
 const CASES=[
- {id:'samsung',t:'Samsung Galaxy flagships',k:'Samsung',role:'Editing Lead — Z Fold 7, A57 5G',sub:'Five flagship launches. 50+ creators each. One voice.',c:'B',
+ {id:'samsung',logo:'samsung',t:'Samsung Galaxy flagships',k:'Samsung',role:'Editing Lead — Z Fold 7, A57 5G',sub:'Five flagship launches. 50+ creators each. One voice.',c:'B',
   story:'Five flagship campaigns — Galaxy S25 Ultra, Z Fold 7, A57 5G, A56 5G and S26 Ultra — each with 50+ creators. The same phone had to land with tech, vlog, film and lifestyle audiences without feeling like fifty separate ads. As Editing Lead on Z Fold 7 and A57 5G, I ran teams of 10–15 editors, set the house style and owned QC and on-time delivery.',
   slugs:['samsung-z-fold-7-campaign-edit','samsung-z-fold-7-campaign-2','f1-x-samsung','sourav-joshi-x-samsung','keerthy-suresh-x-samsung','anuj-rehan-x-samsung','deepika-pilli-x-samsung','sooneta-x-samsung']},
  {id:'souravnama',face:'Sourav Joshi',t:'Souravnama, with iQOO',k:'Souravnama',role:'Editor across the whole series — intro, brand integrations, revisions',sub:'Eight vlogs. One phone brand. 75M+ views.',c:'C',
@@ -675,7 +696,7 @@ const CASES=[
  {id:'sourav',face:'Sourav Joshi',t:'Sourav Joshi\'s brand reels',k:'Sourav Joshi',role:'Editor — full edit on every reel',sub:'23 brand reels on Instagram. 17.8M likes.',c:'L',
   story:'I edit Sourav Joshi\'s brand reels for Instagram at OpraahFX, with the full edit on each one. These 23 run from January 2025 to December 2026: mostly Samsung launches from the Galaxy S24 to the Z Fold8 and S26 Ultra, plus Realme\'s Harry Potter bus tour, Spider-Man: Brand New Day, VIDA and YouTube. Together they had more than 17.8 million likes by December 2026.',
   slugs:['sourav-x-samsung-s25-gaming','sourav-x-samsung-s24','sourav-x-samsung-z-fold7-real-gamer','sourav-x-samsung-s26-ultra','sourav-x-samsung-z-fold7','sourav-x-samsung-s25-edge-stolen','sourav-x-samsung-s24-ultra','sourav-x-samsung-z-fold8','sourav-x-samsung-f1-abu-dhabi','sourav-x-samsung-s25-ultra-sale','sourav-x-samsung-s25-edge','sourav-x-samsung-s24-fe','sourav-x-samsung-z-fold7-prank','sourav-x-youtube-fanfest-vlog','sourav-x-realme-harry-potter','sourav-x-vida-vx2','sourav-x-samsung-s25-ultra','sourav-x-samsung-z-fold8-smart-switch','sourav-x-samsung-s24-ultra-no1','sourav-x-spider-man','sourav-x-samsung-z-fold7-veo3','sourav-x-samsung-s25-fe','sourav-x-youtube-recap']},
- {id:'chatgpt',t:'ChatGPT, made personal',k:'ChatGPT',role:'Editing Lead',sub:'An AI product, told through real people.',c:'A',
+ {id:'chatgpt',logo:'openai',t:'ChatGPT, made personal',k:'ChatGPT',role:'Editing Lead',sub:'An AI product, told through real people.',c:'A',
   story:'A series where creators show how they actually use ChatGPT. The challenge: make software feel human and specific. Each edit is built around one real moment of use, paced like a story rather than a demo. Over 1.5 years I built and led the editing team behind the series, which has generated billions of cumulative views.',
   slugs:['pranav-x-chatgpt','amanjot-x-chatgpt','simran-x-chatgpt','hiten-x-chatgpt-1','hiten-x-chatgpt-2','ai-logo-reel']},
  {id:'gaming',face:'Techno Gamerz',t:'India\'s gaming giants',k:'Gaming',role:'Editor — all Creators Rumble trailers and teasers',sub:'Years with Techno Gamerz. Every trailer for a live Minecraft tournament.',c:'G',
@@ -685,15 +706,15 @@ const CASES=[
 /* audience modes — shareable as  #for-brands  #for-creators  #for-agencies  #for-hiring */
 const MODES={
  all:{chip:'Everyone',kick:'Video editor & creative lead',pitch:'Six years editing short-form video for India\'s biggest creators and brands — Samsung, ChatGPT, Coca-Cola, Techno Gamerz, Sourav Joshi and more. Editing Lead at OpraahFX.',cta1:'See the work',cta2:'Work with me',nav:'Available for work',mag:'Start a project',cats:'BGACFL',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'',
-  pick:['souravnama-private-jet','sourav-x-samsung-s25-gaming','f1-x-samsung','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','mythpat-x-samsung-nano-banana','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah']},
+  pick:['souravnama-private-jet','f1-x-samsung','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','mythpat-x-samsung-nano-banana','avantika-x-mars-cosmetics','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah']},
  brands:{chip:'Brands',kick:'For brands & marketing teams',pitch:'Creator-led campaigns for Samsung, ChatGPT, Coca-Cola, Ray-Ban Meta and Seiko — edited so the product feels native to the feed, not like an ad break.',cta1:'See brand work',cta2:'Brief me on a campaign',nav:'Taking campaign briefs',mag:'Brief me',filter:'B',cases:['samsung','sourav','souravnama','chatgpt','gaming'],sv:'b',
   pick:['samsung-z-fold-7-campaign-edit','f1-x-samsung','pranav-x-chatgpt','rayban-meta-x-opraah','evaxfried-x-cocacola-reel-edit','sanskar-x-seiko','techno-gamerz-x-hp-omen-reel-edit','aditya-bhalla-x-bata-branded-reel-edit']},
  creators:{chip:'Creators',kick:'For creators & channels',pitch:'I\'ve edited for Techno Gamerz, Sourav Joshi, GamerFleet, Desigamers1 and more. I know how your audience watches — and how to keep them past the first second.',cta1:'See creator edits',cta2:'Let\'s grow your channel',nav:'Open for creators',mag:'Let\'s talk',filter:'G',cases:['sourav','souravnama','gaming','samsung','chatgpt'],sv:'c',
-  pick:['souravnama-private-jet','sourav-x-samsung-s25-gaming','techno-gamerz-40-million-appreciation-reel-edit','mythpat-x-samsung-nano-banana','desigamers1-16-million-subscribers-reel-edit','gamerfleet-x-samsung-z-fold8-ultra','slayy-point-x-samsung-z-fold8','avantika-x-mars-cosmetics']},
+  pick:['techno-gamerz-40-million-appreciation-reel-edit','souravnama-private-jet','mythpat-x-samsung-nano-banana','owais-op-journey-reel-edit','desigamers1-16-million-subscribers-reel-edit','gamerfleet-x-samsung-z-fold8-ultra','slayy-point-x-samsung-z-fold8','avantika-x-mars-cosmetics']},
  agencies:{chip:'Agencies',kick:'For agencies & production houses',pitch:'Editing Lead at an influencer agency: multi-creator campaigns, tight turnarounds and a consistent house style across 70+ deliverables — brands, gaming, fashion and AI.',cta1:'See campaign work',cta2:'Talk capacity & rates',nav:'Open to partnerships',mag:'Talk capacity',filter:'',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'a',
   pick:['samsung-z-fold-7-campaign-2','sourav-joshi-x-samsung','keerthy-suresh-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','microdrama-ep1-opraahfx','opraah-x-swiss-beauty','meesho-x-opglamin-reel-edit','dot-n-key-x-opraah']},
  hiring:{chip:'Hiring teams',kick:'For hiring teams',pitch:'Editing Lead at OpraahFX with six years in short-form. I\'ve run teams of 10–15 editors on Samsung launches and built the edit team behind ChatGPT\'s creator series — billions of views. Open to senior editor and creative director roles.',cta1:'See best work',cta2:'Get my CV',cta2to:'cv.html',nav:'Open to roles',mag:'Hire me',filter:'',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'r',
-  pick:['souravnama-private-jet','samsung-z-fold-7-campaign-edit','sourav-x-samsung-s25-gaming','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','f1-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah']}
+  pick:['souravnama-private-jet','samsung-z-fold-7-campaign-edit','gamerfleet-x-samsung-z-fold8-ultra','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','f1-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah']}
 };
 /* results — the big numbers near the top. [number, what it counts, where it comes from] */
 const RESULTS=[
@@ -726,7 +747,7 @@ const tcard=(w,i)=>{const[c,f]=PAL[w.c];return `<div class="tc grain" style="--c
 
 const icard=(w,i)=>w.th?`<div class="ic"><img src="${w.th}" alt="${esc(w.t)}" loading="lazy" decoding="async"><div class="hd"><span>${i!=null?pad(i+1):w.y}</span><span>${CAT[w.c]}</span></div><span class="pb" aria-hidden="true"></span><div class="ft"><b>${esc(w.t)}</b><small><span>${face(w.cr)}${esc(w.cl||w.cr||CAT[w.c])}</span><span>${w.y}</span></small></div></div>`:tcard(w,i);
 const playAttr=(w,set)=>w.vid?` data-play="${w.slug}" data-set="${set}"`:'';
-const ccov=(c,ws,big)=>{const[bg,fg]=PAL[c.c];return `<div class="cc" style="--c:${bg};--f:${fg}"><div class="hd"><span>${big?esc([...new Set(ws.map(w=>w.cl).filter(Boolean))].join(' · ')||c.k):'Case study'}</span><span>${ws.length} edits</span></div><div class="fx">${ws.filter(w=>w.th).slice(0,3).map(w=>`<img src="${w.th}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="nm">${c.face?face(c.face,'cf'):''}${esc(c.k)}</div><div class="ft">${esc(c.sub)}</div></div>`};
+const ccov=(c,ws,big)=>{const[bg,fg]=PAL[c.c];return `<div class="cc" style="--c:${bg};--f:${fg}"><div class="hd"><span>${big?esc([...new Set(ws.map(w=>w.cl).filter(Boolean))].join(' · ')||c.k):'Case study'}</span><span>${ws.length} edits</span></div><div class="fx">${ws.filter(w=>w.th).slice(0,3).map(w=>`<img src="${w.th}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="nm">${c.logo?logo(c.logo):''}${c.face?face(c.face,'cf'):''}${c.logo==='samsung'?'':esc(c.k)}</div><div class="ft">${esc(c.sub)}</div></div>`};
 
 /* static builds */
 const dup=a=>a.concat(a);
@@ -740,10 +761,11 @@ const nw=n=>n<100?nw0(n):words[Math.floor(n/100)]+' hundred'+(n%100?' and '+nw0(
 
 $('#why1').textContent=`${CREATORS.length}+ creators across gaming, vlogs, film, fashion and food. I edit in each audience's language, so the brand moment lands instead of getting skipped.`;
 const withTh=WORK.filter(w=>w.th);
-const ribSet=[...new Set([...MODES.all.pick,...CASES.flatMap(c=>c.slugs),...withTh.map(w=>w.slug)])].map(W).filter(w=>w&&w.th).slice(0,26);
+/* the moving strip: a mix of creators and brands, one edit per creator (Sourav Joshi appears once) */
+const ribSeen={};const ribSet=[...new Set([...MODES.all.pick,...withTh.map(w=>w.slug)])].map(W).filter(w=>{if(!w||!w.th)return false;const k=w.cr||w.cl||w.slug;ribSeen[k]=(ribSeen[k]||0)+1;return ribSeen[k]<=(w.cr?1:2)}).slice(0,26);
 $('#rib').innerHTML=dup(ribSet).map((w,i)=>`<a href="${w.url}" target="_blank" rel="noopener"${playAttr(w,'rib')} data-t="${esc(w.t)}" data-cursor="Watch"${i>=ribSet.length?' aria-hidden="true" tabindex="-1"':''}><img src="${w.sm}" alt="${i<ribSet.length?esc(w.t):''}" loading="${i<10?'eager':'lazy'}" decoding="async"></a>`).join('');
 $('#mos').innerHTML=[0,1,2,3,4,5].map(k=>{const col=withTh.filter((w,i)=>i%6===k).slice(0,7);return `<div class="col">${dup(col).map(w=>`<img src="${w.sm}" alt="" loading="lazy" decoding="async">`).join('')}</div>`}).join('');
-$('#res').innerHTML=RESULTS.map((r,i)=>`<div class="rv" style="--d:${i*.08}s"><b>${esc(r[0]).replace(/^([\d.]+)(\D+)$/,'$1<i>$2</i>')}</b><span>${esc(r[1])}</span><p>${esc(r[2])}</p></div>`).join('');
+$('#res').innerHTML=RESULTS.map((r,i)=>`<div class="rv" style="--d:${i*.08}s"><b>${/^[\d.]+\D+$/.test(r[0])?r[0].replace(/^([\d.]+)(\D+)$/,(m,n,u)=>`<span class="cnt" data-to="${n}" data-dec="${(n.split('.')[1]||'').length}">0</span><i>${esc(u)}</i>`):esc(r[0])}</b><span>${esc(r[1])}</span><p>${esc(r[2])}</p></div>`).join('');
 $('#impsub').innerHTML=`<b><span class="cnt" data-to="6">0</span> years</b> · <b><span class="cnt" data-to="1000">0</span>+ edits</b> · <b><span class="cnt" data-to="${CREATORS.length}">0</span>+ creators</b> · <b><span class="cnt" data-to="${BRANDS.length}">0</span> brands</b>. Not just nice cuts. Cuts that got watched.`;
 $('#xp').innerHTML=EXPERIENCE.map(x=>`<article class="rv"><div class="when">${esc(x.when)}</div><div class="hd"><h3>${esc(x.role)}<em>${esc(x.org)}</em></h3><p class="note">${esc(x.note)}</p></div><ul>${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></article>`).join('');
 $('#tools').innerHTML=TOOLS.map(t=>`<div><span class="lbl">${esc(t[0])}</span><div class="chips">${t[1].map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
@@ -853,9 +875,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-play]');if
 $('#vpx').onclick=()=>closeOv(vpO);$('#vpp').onclick=()=>vpStep(-1);$('#vpnx').onclick=()=>vpStep(1);
 
 /* clock */
-const clk=()=>{try{$('#clk').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}catch(e){}};clk();setInterval(clk,20000);
-/* running timecode in the hero, 25 fps */
-{const t0=performance.now(),tv=$('#tcv'),p2=n=>String(n).padStart(2,'0');const tick=()=>{const f=Math.floor((performance.now()-t0)/40);tv.textContent=`00:${p2(Math.floor(f/1500)%60)}:${p2(Math.floor(f/25)%60)}:${p2(f%25)}`;if(!RM)requestAnimationFrame(tick)};tick()}
+
+/* place the character right after the word "creators." and leave room under it */
+function placeToon(){const t=$('#toon'),h=$('h1'),l3=$('h1 .ln:nth-child(3)'),sp=l3.firstElementChild;if(!t)return;h.style.paddingBottom='';
+ const rg=document.createRange();rg.selectNodeContents(sp);const tw=rg.getBoundingClientRect().width,fs=parseFloat(getComputedStyle(h).fontSize);
+ t.style.left=(tw+fs*.12)+'px';t.style.top=(l3.offsetTop+fs*.16)+'px';
+ const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}
+placeToon();addEventListener('resize',placeToon);document.fonts&&document.fonts.ready.then(placeToon);
 if(ME){const ln=$('h1 .ln>span');ln.innerHTML='The edit '+(/\.(mp4|webm|mov)$/i.test(ME)?`<span class="me"><video src="${ME}" muted loop playsinline autoplay aria-hidden="true"></video></span>`:`<span class="me"><img src="${ME}" alt="Hiten Bathla"></span>`)+' behind'}
 
 /* manifesto */
@@ -883,7 +909,7 @@ const t0=performance.now(),LD=RM?10:800;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv,.csi').forEach(el=>io.observe(el));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const to=+e.target.dataset.to,s=performance.now();
- (function f(n){const p=cl((n-s)/1700,0,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,4))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(s)}),{threshold:.5});
+ (function f(n){const p=cl((n-s)/1700,0,1);e.target.textContent=(to*(1-Math.pow(1-p,4))).toLocaleString('en-US',{minimumFractionDigits:+(e.target.dataset.dec||0),maximumFractionDigits:+(e.target.dataset.dec||0)});if(p<1)requestAnimationFrame(f)})(s)}),{threshold:.5});
 $$('.cnt').forEach(el=>co.observe(el));
 
 /* cursor, preview, magnet */
@@ -898,6 +924,7 @@ if(FINE){
 }
 
 /* frame loop */
+const rkEl=$('#rk');if(RM)rkEl.textContent='1,000';
 const nav=$('#nav'),prog=$('#prog'),reelS=$('#reel'),reelF=$('#reelf'),reelUI=$('.reel-ui'),darks=$$('[data-dark]');let lastY=0,rp=0;
 function tick(t){
  if(lenis)lenis.raf(t);
@@ -909,6 +936,7 @@ function tick(t){
  const rr=reelS.getBoundingClientRect(),tg=cl(-rr.top/Math.max(1,reelS.offsetHeight-vh)*1.25,0,1);rp=RM?tg:lerp(rp,tg,.12);
  const e=1-Math.pow(1-rp,3),m=mob()?[12,4]:[20,24];
  [['--t',m[0]*(1-e)+'%'],['--s',m[1]*(1-e)+'%'],['--r',(6*(1-e))+'px'],['--o',cl((e-.5)/.42,0,1).toFixed(3)]].forEach(([k,v])=>{reelF.style.setProperty(k,v);reelUI.style.setProperty(k,v)});
+ {const k=cl((e-.35)/.65,0,1),n=Math.round(1000*(1-Math.pow(1-k,2.2)));if(rkEl.dataset.n!=n){rkEl.dataset.n=n;rkEl.textContent=n.toLocaleString('en-US')}}
  const mr=man.getBoundingClientRect(),p=cl((vh*.8-mr.top)/(mr.height+vh*.25),0,1),N=mw.length;
  for(let i=0;i<N;i++)mw[i].style.opacity=(.13+.87*cl(p*N*1.1-i,0,1)).toFixed(3);
  if(!mob()){const hr=hs.getBoundingClientRect(),g=cl(-hr.top/Math.max(1,hs.offsetHeight-vh),0,1);hp=RM?g:lerp(hp,g,.12);
