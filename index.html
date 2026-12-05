@@ -6,7 +6,7 @@
 <title>Hiten Bathla — Video Editor for India's Biggest Creators & Brands</title>
 <meta name="description" content="Hiten Bathla — six years editing for Samsung, ChatGPT, Coca-Cola, Techno Gamerz, Sourav Joshi and more. Editing Lead at OpraahFX, Delhi NCR.">
 <meta property="og:title" content="Hiten Bathla — Video Editor & Creative Lead">
-<meta property="og:description" content="Editing Lead behind Samsung, ChatGPT and India's biggest creators. Billions of views, 50+ creators per launch, 70+ edits.">
+<meta property="og:description" content="Editing Lead behind Samsung, ChatGPT and India's biggest creators. Billions of views, 50+ creators per launch, 1,000+ edits.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.jpg"><!-- after going live, make this the full link: https://yourdomain.com/og.jpg -->
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -76,7 +76,20 @@ nav .r{display:flex;gap:28px;font-size:14px;align-items:center}
 .hero{padding-top:clamp(116px,17vh,170px);padding-bottom:7vh}
 .hero .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(3.2rem,10.6vw,11.4rem);line-height:.9;letter-spacing:-.035em;margin:4vh 0 4.5vh}
-.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.22em}
+/* hero: viewfinder corners, timecode, and an optional portrait inside the headline */
+.hero{position:relative}
+.vf i{position:absolute;width:22px;height:22px;border:0 solid var(--ink);opacity:.28;pointer-events:none}
+.vf i:nth-child(1){top:92px;left:calc(var(--px) - 14px);border-top-width:1px;border-left-width:1px}
+.vf i:nth-child(2){top:92px;right:calc(var(--px) - 14px);border-top-width:1px;border-right-width:1px}
+.vf i:nth-child(3){bottom:18px;left:calc(var(--px) - 14px);border-bottom-width:1px;border-left-width:1px}
+.vf i:nth-child(4){bottom:18px;right:calc(var(--px) - 14px);border-bottom-width:1px;border-right-width:1px}
+.vf .cx{position:absolute;left:50%;top:44%;width:18px;height:18px;margin:-9px;opacity:.16;pointer-events:none}
+.vf .cx::before,.vf .cx::after{content:"";position:absolute;background:var(--ink)}.vf .cx::before{left:50%;top:0;bottom:0;width:1px}.vf .cx::after{top:50%;left:0;right:0;height:1px}
+.tcd{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.tcd b{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pl 1.6s infinite}
+@media(max-width:700px){.tcd,.vf .cx{display:none}.vf i:nth-child(1),.vf i:nth-child(2){top:80px}}
+.me{display:inline-block;vertical-align:-.06em;height:.74em;aspect-ratio:1.45;margin:0 .1em;border-radius:99px;overflow:hidden;background:var(--line)}
+.me img,.me video{width:100%;height:100%;object-fit:cover;display:block}
 .ln>span{display:block;transform:translateY(110%);transition:transform 1.25s var(--e);transition-delay:calc(var(--i)*.1s)}
 .ready .ln>span{transform:none}
 .fade{opacity:0;transform:translateY(18px);transition:opacity 1s var(--e) .55s,transform 1s var(--e) .55s}.ready .fade{opacity:1;transform:none}
@@ -195,7 +208,10 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .ros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
 .ros a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:20px 16px 20px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--e),color .3s}
 .ros a:hover{padding-left:10px;color:var(--acc)}
-.ros b{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.05}
+.ros b{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(1.4rem,2vw,1.9rem);line-height:1.05;display:flex;align-items:center;gap:12px}
+.fc{width:1.25em;height:1.25em;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--line);vertical-align:middle}
+.ic small .fc{width:20px;height:20px;margin-right:8px;border:1px solid rgba(255,255,255,.5)}.ic small span:first-child{display:inline-flex;align-items:center}
+.cf{display:block;width:clamp(48px,5.2vw,80px);height:clamp(48px,5.2vw,80px);border-radius:50%;object-fit:cover;margin-bottom:.12em;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .ros span{font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 @media(max-width:1000px){.ros{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.ros{grid-template-columns:1fr}}
 
@@ -368,9 +384,9 @@ a:hover>.ic .pb{opacity:1;scale:1}
 .cc .fx img:nth-child(2){left:50%;transform:translateX(-50%);z-index:2}
 .cc .fx img:nth-child(3){right:0;transform:rotate(7deg) scale(.86);filter:brightness(.85)}
 .csi:hover .cc .fx img:nth-child(1){transform:rotate(-10deg) scale(.86) translateX(-5%)}.csi:hover .cc .fx img:nth-child(2){transform:translateX(-50%) scale(1.04)}.csi:hover .cc .fx img:nth-child(3){transform:rotate(10deg) scale(.86) translateX(5%)}
-.cc .nm{position:absolute;left:18px;bottom:calc(40px + .14em);font-family:'Newsreader','Instrument Serif',serif;font-size:clamp(3rem,7vw,7.4rem);line-height:.85;letter-spacing:-.03em;z-index:3;text-shadow:0 4px 30px rgba(0,0,0,.3)}
+.cc .nm{position:absolute;left:18px;right:18px;bottom:calc(40px + .14em);font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(2.4rem,5.6vw,6rem);line-height:.9;letter-spacing:-.055em;z-index:3;text-shadow:0 2px 6px rgba(0,0,0,.35),0 8px 40px rgba(0,0,0,.55)}
 .cc .ft{position:absolute;left:18px;bottom:18px;font-size:13px;font-weight:500;z-index:3;opacity:.9}
-#cs .cv .cc .nm{font-size:clamp(4rem,12vw,12rem)}
+#cs .cv .cc .nm{font-size:clamp(3rem,9vw,9.5rem)}
 #cs .cv .cc .fx{width:52%}
 @media(max-width:760px){.cc .hd span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cc .fx{width:90%;right:5%;top:11%;bottom:27%}.cc .fx img{top:0;height:100%}.csi .cc .ft{display:none}.csi .cc .nm{bottom:14px}#cs .cv .cc .nm{bottom:calc(58px + .14em)}}
 #cs .eds a{grid-template-columns:52px 64px minmax(0,1fr) 130px;align-items:center}
@@ -406,7 +422,8 @@ a:hover>.ic .pb{opacity:1;scale:1}
 
 <main>
 <header class="hero px" id="top">
- <div class="meta fade"><span class="lbl" id="kick">Video editor &amp; creative lead</span><span class="lbl">Delhi NCR, India — <span id="clk">--:--</span> IST</span></div>
+ <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="cx"></span></div>
+ <div class="meta fade"><span class="lbl" id="kick">Video editor &amp; creative lead</span><span class="lbl tcd" aria-hidden="true"><b></b>Rec <span id="tcv">00:00:00:00</span></span><span class="lbl">Delhi NCR, India — <span id="clk">--:--</span> IST</span></div>
  <h1><span class="ln" style="--i:0"><span>The edit behind</span></span><span class="ln" style="--i:1"><span><em>India's</em> biggest</span></span><span class="ln" style="--i:2"><span>creators.</span></span></h1>
  <div class="hrow fade">
   <div><p id="pitch"></p><div class="hcta"><a class="btn f" href="#work" data-to="#work" id="cta1">See the work</a><a class="btn" href="#contact" data-to="#contact" id="cta2">Work with me</a></div></div>
@@ -426,43 +443,43 @@ a:hover>.ic .pb{opacity:1;scale:1}
 
 <section class="reel" id="reel"><div class="reel-s">
  <div class="reel-f" id="reelf"><div class="mos" id="mos" aria-hidden="true"></div><div class="roll" id="roll" aria-hidden="true"></div></div>
- <div class="reel-ui"><div class="top"><span>The credits</span><span id="rcount">2023 — 2026</span></div><div class="big">Six years.<br><em id="rbig">Seventy-one</em> edits.</div></div>
+ <div class="reel-ui"><div class="top"><span>The credits</span><span id="rcount">2023 — 2026</span></div><div class="big">Six years.<br><em>1,000+</em> edits.</div></div>
  <button class="reel-play tri" id="reelp" aria-label="Play showreel"></button>
 </div></section>
 
 <section class="sec px"><div class="lbl rv" style="margin-bottom:32px">(02) — Approach</div>
-<p id="man">Most people decide in the first second whether to keep watching. I edit for that second — and every one after it. Six years cutting for gaming channels, fashion creators and brands like Samsung taught me how India's audiences actually watch, and how to make a brand feel <em>native to the feed.</em></p></section>
+<p id="man">You get one second. Miss it, and they scroll. I cut for that second, then earn every one after it. Six years editing India's biggest gaming channels, vloggers and brands like Samsung taught me how this audience watches, and how to make a brand feel <em>native to the feed.</em></p></section>
 
 <section class="px" style="padding-bottom:clamp(80px,12vh,140px)"><div class="why rv">
  <div><span>01</span><h3>Creator-native</h3><p id="why1"></p></div>
- <div><span>02</span><h3>Brand-safe at scale</h3><p>Five Samsung flagship launches, 50+ creators each, one consistent voice. Plus ChatGPT, Coca-Cola, Ray-Ban Meta, Seiko, Bata and HP Omen.</p></div>
- <div><span>03</span><h3>Every format</h3><p>Reels, vlogs, launch trailers, livestream highlights, microdrama and AI-led films — from a 15-second hook to a full series.</p></div>
+ <div><span>02</span><h3>Brand-safe at scale</h3><p>Five Samsung flagship launches. 50+ creators each. One voice. Plus ChatGPT, Coca-Cola, Ray-Ban Meta, Seiko, Bata and HP Omen.</p></div>
+ <div><span>03</span><h3>Every format</h3><p>Reels, vlogs, launch trailers, livestream highlights, microdrama and AI films. A 15-second hook or a full series, same standard.</p></div>
 </div></section>
 
 <section class="hs dark" id="work" data-dark><div class="hs-s">
  <div class="hs-inm"><div class="lbl" style="margin-bottom:18px">(03) — Selected work</div><h2>Picked <em>for you.</em></h2><p class="wsub"></p></div>
  <div class="hs-t" id="track">
   <div class="hs-in"><div class="lbl" style="margin-bottom:18px">(03) — Selected work</div><h2>Picked <em>for you.</em></h2><p class="wsub"></p></div>
-  <div class="hs-end">The rest of the<br>archive is below.<br><a class="lk" href="#index" data-to="#index">All projects →</a></div>
+  <div class="hs-end">That's the<br>highlight reel.<br><a class="lk" href="#index" data-to="#index">All projects →</a></div>
  </div>
  <div class="hs-hud"><span id="hsn">01 / 08</span><div class="tk"><i id="hsb"></i></div><span class="sc">Scroll</span><div class="hs-nb"><button id="hp" aria-label="Previous">←</button><button id="hn" aria-label="Next">→</button></div></div>
 </div></section>
 
-<section class="sec px" id="cases"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(04) — Case studies</div><h2 class="rv">Five <em>campaigns</em>,<br>up close.</h2></div><p class="rv">The brief, my role, and every edit in the series — open one to watch them all.</p></div>
+<section class="sec px" id="cases"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(04) — Case studies</div><h2 class="rv">Five <em>campaigns</em>,<br>up close.</h2></div><p class="rv">The brief, my role, every edit. Open one and watch the whole run.</p></div>
 <div class="cs" id="csl"></div></section>
 
 <section class="sec px dark xps" id="exp" data-dark><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(05) — Experience</div><h2 class="rv">Six years.<br>Two <em>tracks.</em></h2></div><p class="rv">Leading an agency edit team on India's biggest creator campaigns, and growing channels from zero as an independent editor. <a class="lk" href="cv.html" target="_blank" rel="noopener" style="color:var(--bg)">View CV ↗</a></p></div>
 <div class="xp" id="xp"></div><div class="tools rv" id="tools"></div></section>
 
-<section class="sec px" id="creators"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(06) — Creators</div><h2 class="rv">Who I've <em>cut for.</em></h2></div><p class="rv">From 40M-subscriber gaming channels to film stars and fashion. Tap a name to watch.</p></div>
+<section class="sec px" id="creators"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(06) — Creators</div><h2 class="rv">Who I've <em>cut for.</em></h2></div><p class="rv">40M-subscriber gaming channels, India's biggest vloggers, film stars. Tap a face to watch.</p></div>
 <div class="ros rv" id="ros"></div></section>
 
-<section class="sec px" id="index" style="padding-top:0"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(07) — All projects</div><h2 class="rv">The full <em>archive.</em></h2></div><p class="rv">Every edit, newest first. Tap one to watch it right here.</p></div>
+<section class="sec px" id="index" style="padding-top:0"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(07) — All projects</div><h2 class="rv">The full <em>archive.</em></h2></div><p class="rv">A slice of 1,000+ edits, newest first. Tap any one to play it here.</p></div>
 <div class="flt" id="flt"></div><div class="list" id="list"></div></section>
 
 <section class="sec px" style="padding-top:0"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(08) — Services</div><h2 class="rv">How I can <em>help.</em></h2></div></div>
 <div class="sv rv" id="sv">
- <div data-s="b c a"><span>01</span><h3>Short-form editing</h3><p>Reels and Shorts built for the first second and the last.</p></div>
+ <div data-s="b c a"><span>01</span><h3>Short-form editing</h3><p>Reels and Shorts that win the first second and hold to the last.</p></div>
  <div data-s="b a"><span>02</span><h3>Creator campaigns</h3><p>Brand integrations across many creators, one voice.</p></div>
  <div data-s="a r"><span>03</span><h3>Creative direction</h3><p>Concepts, hooks and an edit style for a whole team.</p></div>
  <div data-s="b c r"><span>04</span><h3>AI video</h3><p>AI-generated sequences and prompt-led production.</p></div>
@@ -505,6 +522,7 @@ a:hover>.ic .pb{opacity:1;scale:1}
    (via VIDEOS below, keyed by slug), and set REEL to your showreel file.            */
 const OLD='https://hitenbathla.myportfolio.com/';
 const REEL='';                       // e.g. 'reels/showreel.mp4'
+const ME='';                         // your face in the headline: a photo 'me/hiten.jpg' or a short silent loop 'me/hiten.mp4'
 const VIDEOS={};                     // e.g. {'f1-x-samsung':'reels/f1.mp4'}
 // Cover images live in thumbs/<slug>.jpg (and small ones in thumbs/s/). Add a new one with the same slug name.
 const THUMBS='thumbs/';
@@ -642,37 +660,40 @@ const RAW=`2026|samsung-z-fold-7-campaign-2|Samsung Z Fold 7 — Campaign II|B|S
 2023|jahnvi-kapoor-magazine-cover|Janhvi Kapoor — Magazine Cover|F||Janhvi Kapoor`;
 const WORK=RAW.trim().split('\n').map(l=>{const[y,slug,t,c,cl,cr]=l.split('|'),yt=YT[slug];const ig=IG[slug];if(ig)return{y,slug,t,c,cl,cr,ig,url:'https://www.instagram.com/reel/'+ig+'/',src:'',th:THUMBS+slug+'.jpg',sm:THUMBS+'s/'+slug+'.jpg',vid:ig,wide:false};if(yt)return{y,slug,t,c,cl,cr,yt,url:'https://www.youtube.com/watch?v='+yt,src:'',th:`https://i.ytimg.com/vi/${yt}/hq720.jpg`,sm:`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`,vid:yt,wide:true};return{y,slug,t,c,cl,cr,url:OLD+slug,src:VIDEOS[slug]||'',th:THUMBS+slug+'.jpg',sm:THUMBS+'s/'+slug+'.jpg',vid:PLAYER[slug]||'',wide:WIDE.includes(slug)}});
 const W=s=>WORK.find(w=>w.slug===s);
+/* creator faces: their public YouTube profile pictures */
+const FACES={'Sourav Joshi':'https://yt3.googleusercontent.com/Eb6xZ8irjVgF187eBWAZTsUh7Q6qQSSz5kw_5yJxgUL12sVZORG9ilYGIpca9SyYmGotCHlt1Q=s176-c-k-c0x00ffffff-no-rj','Techno Gamerz':'https://yt3.googleusercontent.com/ytc/AIdro_mSh0doIgogNhhpzLcRYEMRorZefkBUe_6LYOWnLgzSyFc=s176-c-k-c0x00ffffff-no-rj','Mythpat':'https://yt3.googleusercontent.com/811tm2mJzygrI8U7bFgM8qjWm1Ptsyv5j7O6UeLEhwYdnFAaj1vygPixwngUItAwWDuyqXhJsg=s176-c-k-c0x00ffffff-no-rj','GamerFleet':'https://yt3.googleusercontent.com/ytc/AIdro_kkwirXUmFn-FsDj866jOXOZ2mrL4zT_Trzo_TM4g6zVukh=s176-c-k-c0x00ffffff-no-rj','Slayy Point':'https://yt3.googleusercontent.com/ytc/AIdro_nBUWR_EdGJduY_Ve5WFSQ0kItsxkmLpWqIhzFZVOj_Rg8=s176-c-k-c0x00ffffff-no-rj','Desigamers1':'https://yt3.googleusercontent.com/ytc/AIdro_kYmuwctsp023yP8gaxfp-68u4Ix4G5N_T5YjN_H-QCnL0=s176-c-k-c0x00ffffff-no-rj','Avantika Bhatt':'https://yt3.googleusercontent.com/46d2JaiAcz_Ajv16tJpRfZMyqg1LZZic3WCtECTDywLCrUCWdim5vAZB6Lexg5ETYVd1nzAFm8c=s176-c-k-c0x00ffffff-no-rj'};
+const face=(n,c='fc')=>FACES[n]?`<img class="${c}" src="${FACES[n]}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
 const BRANDS=['Samsung','Realme','ChatGPT','Google','Prime Video','Spider-Man: Brand New Day','MARS Cosmetics','VIDA','YouTube','F1','Ray-Ban Meta','Meta','Coca-Cola','Seiko','Bata','HP Omen','iQOO','Meesho','Swiss Beauty','Dot & Key','Wargaming','YouTube FanFest'];
 const CREATORS=[['Techno Gamerz','Gaming','techno-gamerz-40-million-appreciation-reel-edit'],['Sourav Joshi','Vlogs','sourav-x-samsung-s25-gaming'],['Mythpat','Gaming','mythpat-x-samsung-nano-banana'],['Slayy Point','Entertainment','slayy-point-x-samsung-z-fold8'],['Avantika Bhatt','Lifestyle','avantika-x-mars-cosmetics'],['GamerFleet','Gaming','gamerfleet-x-world-of-warship-video-edit'],['Desigamers1','Gaming','desigamers1-16-million-subscribers-reel-edit'],['Keerthy Suresh','Film','keerthy-suresh-x-samsung'],['Janhvi Kapoor','Film','jahnvi-kapoor-magazine-cover'],['Esha Gupta','Film','esha-gupta-reel-edit'],['owais_op','Gaming','owais-op-journey-reel-edit'],['Anuj Rehan','Tech','anuj-rehan-x-samsung'],['Deepika Pilli','Entertainment','deepika-pilli-x-samsung'],['Pranav Panpalia','Vlogs','pranav-panpalia-mini-vlog-edit-ep-1'],['Aditya Bhalla','Lifestyle','aditya-bhalla-x-bata-branded-reel-edit'],['Sanskar','Fashion','sanskar-x-seiko'],['Evaxfried','Food','evaxfried-x-cocacola-reel-edit'],['Sooneta','Lifestyle','sooneta-x-samsung'],['Dhairya','Gaming','dhairya-x-opcapin-live-stream-highlight-edit'],['Kamla','Gaming','kamla-x-opgaming-creators-reel-edit'],['Amanjot','Creator','amanjot-x-chatgpt'],['Simran','Creator','simran-x-chatgpt'],['Hr_lyricals','Music','hr-lyricals-reel-edit']];
 const CASES=[
  {id:'samsung',t:'Samsung Galaxy flagships',k:'Samsung',role:'Editing Lead — Z Fold 7, A57 5G',sub:'Five flagship launches. 50+ creators each. One voice.',c:'B',
   story:'Five flagship campaigns — Galaxy S25 Ultra, Z Fold 7, A57 5G, A56 5G and S26 Ultra — each with 50+ creators. The same phone had to land with tech, vlog, film and lifestyle audiences without feeling like fifty separate ads. As Editing Lead on Z Fold 7 and A57 5G, I ran teams of 10–15 editors, set the house style and owned QC and on-time delivery.',
   slugs:['samsung-z-fold-7-campaign-edit','samsung-z-fold-7-campaign-2','f1-x-samsung','sourav-joshi-x-samsung','keerthy-suresh-x-samsung','anuj-rehan-x-samsung','deepika-pilli-x-samsung','sooneta-x-samsung']},
- {id:'souravnama',t:'Souravnama, with iQOO',k:'Souravnama',role:'Editor across the whole series — intro, brand integrations, revisions',sub:'Eight vlogs. One phone brand. 75M+ views.',c:'C',
+ {id:'souravnama',face:'Sourav Joshi',t:'Souravnama, with iQOO',k:'Souravnama',role:'Editor across the whole series — intro, brand integrations, revisions',sub:'Eight vlogs. One phone brand. 75M+ views.',c:'C',
   story:'Souravnama is an OpraahFX IP with Sourav Joshi, made as part of a deal with iQOO. It runs as eight vlogs on his own channel, from a private-jet surprise to a wedding-venue hunt in Jaisalmer, and carries the Z10R, Z10 and iQOO 15 phones. I worked on the whole series as editor. I created the intro, edited the iQOO integration into every episode and handled the revisions, which often ran across the full vlog. Every version went through me before it went back to the brand. I also edited the integrations for Instagram. The eight episodes had more than 75 million YouTube views between them by December 2026.',
   slugs:['souravnama-private-jet','souravnama-scuba-diving','souravnama-giant-roti','souravnama-snow-pool','souravnama-hotel-washroom','souravnama-bungee-jumping','souravnama-wedding-location','souravnama-jaisalmer','iqoo-souravnama-intro']},
- {id:'sourav',t:'Sourav Joshi\'s brand reels',k:'Sourav Joshi',role:'Editor — full edit on every reel',sub:'23 brand reels on Instagram. 17.8M likes.',c:'L',
+ {id:'sourav',face:'Sourav Joshi',t:'Sourav Joshi\'s brand reels',k:'Sourav Joshi',role:'Editor — full edit on every reel',sub:'23 brand reels on Instagram. 17.8M likes.',c:'L',
   story:'I edit Sourav Joshi\'s brand reels for Instagram at OpraahFX, with the full edit on each one. These 23 run from January 2025 to December 2026: mostly Samsung launches from the Galaxy S24 to the Z Fold8 and S26 Ultra, plus Realme\'s Harry Potter bus tour, Spider-Man: Brand New Day, VIDA and YouTube. Together they had more than 17.8 million likes by December 2026.',
   slugs:['sourav-x-samsung-s25-gaming','sourav-x-samsung-s24','sourav-x-samsung-z-fold7-real-gamer','sourav-x-samsung-s26-ultra','sourav-x-samsung-z-fold7','sourav-x-samsung-s25-edge-stolen','sourav-x-samsung-s24-ultra','sourav-x-samsung-z-fold8','sourav-x-samsung-f1-abu-dhabi','sourav-x-samsung-s25-ultra-sale','sourav-x-samsung-s25-edge','sourav-x-samsung-s24-fe','sourav-x-samsung-z-fold7-prank','sourav-x-youtube-fanfest-vlog','sourav-x-realme-harry-potter','sourav-x-vida-vx2','sourav-x-samsung-s25-ultra','sourav-x-samsung-z-fold8-smart-switch','sourav-x-samsung-s24-ultra-no1','sourav-x-spider-man','sourav-x-samsung-z-fold7-veo3','sourav-x-samsung-s25-fe','sourav-x-youtube-recap']},
  {id:'chatgpt',t:'ChatGPT, made personal',k:'ChatGPT',role:'Editing Lead',sub:'An AI product, told through real people.',c:'A',
   story:'A series where creators show how they actually use ChatGPT. The challenge: make software feel human and specific. Each edit is built around one real moment of use, paced like a story rather than a demo. Over 1.5 years I built and led the editing team behind the series, which has generated billions of cumulative views.',
   slugs:['pranav-x-chatgpt','amanjot-x-chatgpt','simran-x-chatgpt','hiten-x-chatgpt-1','hiten-x-chatgpt-2','ai-logo-reel']},
- {id:'gaming',t:'India\'s gaming giants',k:'Gaming',role:'Editor — all Creators Rumble trailers and teasers',sub:'Years with Techno Gamerz. Every trailer for a live Minecraft tournament.',c:'G',
+ {id:'gaming',face:'Techno Gamerz',t:'India\'s gaming giants',k:'Gaming',role:'Editor — all Creators Rumble trailers and teasers',sub:'Years with Techno Gamerz. Every trailer for a live Minecraft tournament.',c:'G',
   story:'Techno Gamerz has been an OpraahFX client for more than two years. In that time I\'ve edited his videos and brand campaigns, the film marking 40 million subscribers, and one video I also appear in. For Creators Rumble, OP Gaming\'s Minecraft tournament, creators competed in teams, live on YouTube. I was on the project throughout and edited every trailer and teaser. I\'ve also edited for Desigamers1, GamerFleet and other gaming creators.',
   slugs:['techno-gamerz-40-million-appreciation-reel-edit','creators-rumble-opgamingin-ip-trailer-edit','techno-gamerz-x-tumbad-reel-edit','creators-rumble-opgamingin-ip-teaser','techno-gamerz-x-hp-omen-reel-edit','desigamers1-16-million-subscribers-reel-edit','gamerfleet-x-world-of-warship-video-edit','owais-op-journey-reel-edit','techno-x-android-land']}
 ];
 /* audience modes — shareable as  #for-brands  #for-creators  #for-agencies  #for-hiring */
 const MODES={
  all:{chip:'Everyone',kick:'Video editor & creative lead',pitch:'Six years editing short-form video for India\'s biggest creators and brands — Samsung, ChatGPT, Coca-Cola, Techno Gamerz, Sourav Joshi and more. Editing Lead at OpraahFX.',cta1:'See the work',cta2:'Work with me',nav:'Available for work',mag:'Start a project',cats:'BGACFL',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'',
-  pick:['f1-x-samsung','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','rayban-meta-x-opraah','sourav-joshi-x-samsung','evaxfried-x-cocacola-reel-edit','creators-rumble-opgamingin-ip-trailer-edit','sanskar-x-seiko']},
+  pick:['souravnama-private-jet','sourav-x-samsung-s25-gaming','f1-x-samsung','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','mythpat-x-samsung-nano-banana','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah']},
  brands:{chip:'Brands',kick:'For brands & marketing teams',pitch:'Creator-led campaigns for Samsung, ChatGPT, Coca-Cola, Ray-Ban Meta and Seiko — edited so the product feels native to the feed, not like an ad break.',cta1:'See brand work',cta2:'Brief me on a campaign',nav:'Taking campaign briefs',mag:'Brief me',filter:'B',cases:['samsung','sourav','souravnama','chatgpt','gaming'],sv:'b',
   pick:['samsung-z-fold-7-campaign-edit','f1-x-samsung','pranav-x-chatgpt','rayban-meta-x-opraah','evaxfried-x-cocacola-reel-edit','sanskar-x-seiko','techno-gamerz-x-hp-omen-reel-edit','aditya-bhalla-x-bata-branded-reel-edit']},
  creators:{chip:'Creators',kick:'For creators & channels',pitch:'I\'ve edited for Techno Gamerz, Sourav Joshi, GamerFleet, Desigamers1 and more. I know how your audience watches — and how to keep them past the first second.',cta1:'See creator edits',cta2:'Let\'s grow your channel',nav:'Open for creators',mag:'Let\'s talk',filter:'G',cases:['sourav','souravnama','gaming','samsung','chatgpt'],sv:'c',
-  pick:['techno-gamerz-40-million-appreciation-reel-edit','desigamers1-16-million-subscribers-reel-edit','sourav-x-yt-fanfest','owais-op-journey-reel-edit','gamerfleet-x-world-of-warship-video-edit','pranav-panpalia-mini-vlog-edit-ep-1','sanskar-fashion-reel2','esha-gupta-reel-edit']},
+  pick:['souravnama-private-jet','sourav-x-samsung-s25-gaming','techno-gamerz-40-million-appreciation-reel-edit','mythpat-x-samsung-nano-banana','desigamers1-16-million-subscribers-reel-edit','gamerfleet-x-samsung-z-fold8-ultra','slayy-point-x-samsung-z-fold8','avantika-x-mars-cosmetics']},
  agencies:{chip:'Agencies',kick:'For agencies & production houses',pitch:'Editing Lead at an influencer agency: multi-creator campaigns, tight turnarounds and a consistent house style across 70+ deliverables — brands, gaming, fashion and AI.',cta1:'See campaign work',cta2:'Talk capacity & rates',nav:'Open to partnerships',mag:'Talk capacity',filter:'',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'a',
   pick:['samsung-z-fold-7-campaign-2','sourav-joshi-x-samsung','keerthy-suresh-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','microdrama-ep1-opraahfx','opraah-x-swiss-beauty','meesho-x-opglamin-reel-edit','dot-n-key-x-opraah']},
  hiring:{chip:'Hiring teams',kick:'For hiring teams',pitch:'Editing Lead at OpraahFX with six years in short-form. I\'ve run teams of 10–15 editors on Samsung launches and built the edit team behind ChatGPT\'s creator series — billions of views. Open to senior editor and creative director roles.',cta1:'See best work',cta2:'Get my CV',cta2to:'cv.html',nav:'Open to roles',mag:'Hire me',filter:'',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'r',
-  pick:['samsung-z-fold-7-campaign-edit','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','f1-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah','microdrama-ep1-opraahfx','ai-logo-reel']}
+  pick:['souravnama-private-jet','samsung-z-fold-7-campaign-edit','sourav-x-samsung-s25-gaming','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','f1-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah']}
 };
 /* results — the big numbers near the top. [number, what it counts, where it comes from] */
 const RESULTS=[
@@ -703,27 +724,27 @@ if(FINE)document.documentElement.classList.add('fine');
 const big=w=>esc(w.cr||w.cl||w.t.split(/ [—×] /)[0]);
 const tcard=(w,i)=>{const[c,f]=PAL[w.c];return `<div class="tc grain" style="--c:${c};--f:${f}"><div class="hd"><span>${i!=null?pad(i+1):w.y}</span><span>${CAT[w.c]}</span></div><div class="nm">${big(w)}</div><div class="ft"><b>${esc(w.t)}</b><small><span>${w.y}</span><span>Watch ↗</span></small></div><div class="bg" aria-hidden="true">${esc((w.cl||w.cr||'').split(' ')[0])}</div></div>`};
 
-const icard=(w,i)=>w.th?`<div class="ic"><img src="${w.th}" alt="${esc(w.t)}" loading="lazy" decoding="async"><div class="hd"><span>${i!=null?pad(i+1):w.y}</span><span>${CAT[w.c]}</span></div><span class="pb" aria-hidden="true"></span><div class="ft"><b>${esc(w.t)}</b><small><span>${esc(w.cl||w.cr||CAT[w.c])}</span><span>${w.y}</span></small></div></div>`:tcard(w,i);
+const icard=(w,i)=>w.th?`<div class="ic"><img src="${w.th}" alt="${esc(w.t)}" loading="lazy" decoding="async"><div class="hd"><span>${i!=null?pad(i+1):w.y}</span><span>${CAT[w.c]}</span></div><span class="pb" aria-hidden="true"></span><div class="ft"><b>${esc(w.t)}</b><small><span>${face(w.cr)}${esc(w.cl||w.cr||CAT[w.c])}</span><span>${w.y}</span></small></div></div>`:tcard(w,i);
 const playAttr=(w,set)=>w.vid?` data-play="${w.slug}" data-set="${set}"`:'';
-const ccov=(c,ws,big)=>{const[bg,fg]=PAL[c.c];return `<div class="cc" style="--c:${bg};--f:${fg}"><div class="hd"><span>${big?esc([...new Set(ws.map(w=>w.cl).filter(Boolean))].join(' · ')||c.k):'Case study'}</span><span>${ws.length} edits</span></div><div class="fx">${ws.filter(w=>w.th).slice(0,3).map(w=>`<img src="${w.th}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="nm">${esc(c.k)}</div><div class="ft">${esc(c.sub)}</div></div>`};
+const ccov=(c,ws,big)=>{const[bg,fg]=PAL[c.c];return `<div class="cc" style="--c:${bg};--f:${fg}"><div class="hd"><span>${big?esc([...new Set(ws.map(w=>w.cl).filter(Boolean))].join(' · ')||c.k):'Case study'}</span><span>${ws.length} edits</span></div><div class="fx">${ws.filter(w=>w.th).slice(0,3).map(w=>`<img src="${w.th}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="nm">${c.face?face(c.face,'cf'):''}${esc(c.k)}</div><div class="ft">${esc(c.sub)}</div></div>`};
 
 /* static builds */
 const dup=a=>a.concat(a);
 $('#pb').innerHTML=dup(BRANDS).map(b=>`<span>${esc(b)}</span>`).join('');
 $('#pc').innerHTML=dup(CREATORS.map(c=>c[0])).map(b=>`<span>${esc(b)}</span>`).join('');
 $('#roll').innerHTML=dup(WORK.map(w=>`<div><small>${CAT[w.c]} — ${w.y}</small><b>${esc(w.t)}</b></div>`)).join('');
-$('#ros').innerHTML=CREATORS.map(c=>`<a href="${OLD+c[2]}" target="_blank" rel="noopener" data-cursor="Watch"${W(c[2])?playAttr(W(c[2]),'one'):''}><b>${esc(c[0])}</b><span>${c[1]}</span></a>`).join('');
+$('#ros').innerHTML=CREATORS.map(c=>`<a href="${OLD+c[2]}" target="_blank" rel="noopener" data-cursor="Watch"${W(c[2])?playAttr(W(c[2]),'one'):''}><b>${face(c[0])}${esc(c[0])}</b><span>${c[1]}</span></a>`).join('');
 const words=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
 const nw0=n=>n<20?words[n]:tens[Math.floor(n/10)]+(n%10?'-'+words[n%10].toLowerCase():'');
 const nw=n=>n<100?nw0(n):words[Math.floor(n/100)]+' hundred'+(n%100?' and '+nw0(n%100).toLowerCase():'');
-$('#rbig').textContent=nw(WORK.length);
-$('#why1').textContent=`${CREATORS.length}+ creators across gaming, vlogs, film, fashion and food. I edit in each audience's language, so integrations land instead of getting skipped.`;
+
+$('#why1').textContent=`${CREATORS.length}+ creators across gaming, vlogs, film, fashion and food. I edit in each audience's language, so the brand moment lands instead of getting skipped.`;
 const withTh=WORK.filter(w=>w.th);
 const ribSet=[...new Set([...MODES.all.pick,...CASES.flatMap(c=>c.slugs),...withTh.map(w=>w.slug)])].map(W).filter(w=>w&&w.th).slice(0,26);
 $('#rib').innerHTML=dup(ribSet).map((w,i)=>`<a href="${w.url}" target="_blank" rel="noopener"${playAttr(w,'rib')} data-t="${esc(w.t)}" data-cursor="Watch"${i>=ribSet.length?' aria-hidden="true" tabindex="-1"':''}><img src="${w.sm}" alt="${i<ribSet.length?esc(w.t):''}" loading="${i<10?'eager':'lazy'}" decoding="async"></a>`).join('');
 $('#mos').innerHTML=[0,1,2,3,4,5].map(k=>{const col=withTh.filter((w,i)=>i%6===k).slice(0,7);return `<div class="col">${dup(col).map(w=>`<img src="${w.sm}" alt="" loading="lazy" decoding="async">`).join('')}</div>`}).join('');
 $('#res').innerHTML=RESULTS.map((r,i)=>`<div class="rv" style="--d:${i*.08}s"><b>${esc(r[0]).replace(/^([\d.]+)(\D+)$/,'$1<i>$2</i>')}</b><span>${esc(r[1])}</span><p>${esc(r[2])}</p></div>`).join('');
-$('#impsub').innerHTML=`<b><span class="cnt" data-to="6">0</span> years</b> · <b><span class="cnt" data-to="${WORK.length}">0</span> edits</b> · <b><span class="cnt" data-to="${CREATORS.length}">0</span>+ creators</b> · <b><span class="cnt" data-to="${BRANDS.length}">0</span> brands</b>. Real outcomes from real campaigns, not just nice cuts.`;
+$('#impsub').innerHTML=`<b><span class="cnt" data-to="6">0</span> years</b> · <b><span class="cnt" data-to="1000">0</span>+ edits</b> · <b><span class="cnt" data-to="${CREATORS.length}">0</span>+ creators</b> · <b><span class="cnt" data-to="${BRANDS.length}">0</span> brands</b>. Not just nice cuts. Cuts that got watched.`;
 $('#xp').innerHTML=EXPERIENCE.map(x=>`<article class="rv"><div class="when">${esc(x.when)}</div><div class="hd"><h3>${esc(x.role)}<em>${esc(x.org)}</em></h3><p class="note">${esc(x.note)}</p></div><ul>${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></article>`).join('');
 $('#tools').innerHTML=TOOLS.map(t=>`<div><span class="lbl">${esc(t[0])}</span><div class="chips">${t[1].map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
 if(REEL){document.body.classList.add('has-reel');$('#reelf').insertAdjacentHTML('afterbegin',`<video src="${REEL}" muted loop playsinline autoplay></video>`)}
@@ -756,7 +777,7 @@ function setMode(k,push){if(!MODES[k])k='all';mode=k;const m=MODES[k];
  const p=$('#pitch');p.classList.add('sw');setTimeout(()=>{p.textContent=m.pitch;p.classList.remove('sw')},push?300:0);
  $('#kick').textContent=m.kick;$('#cta1').textContent=m.cta1;$('#cta2').textContent=m.cta2;
  {const c2=$('#cta2');if(m.cta2to){c2.href=m.cta2to;c2.target='_blank';c2.rel='noopener';delete c2.dataset.to}else{c2.href='#contact';c2.dataset.to='#contact';c2.removeAttribute('target')}}$('#navcta').textContent=m.nav;$('#magt').textContent=m.mag;
- $$('.wsub').forEach(e=>e.textContent=k==='all'?'A cross-section of brand, creator, gaming and AI work.':`Eight edits picked for ${m.chip.toLowerCase()}. Tap any one to watch.`);
+ $$('.wsub').forEach(e=>e.textContent=k==='all'?'The strongest of 1,000+ edits: the biggest views and the cuts I\'m proudest of.':`Eight edits picked for ${m.chip.toLowerCase()}. Tap any one to watch.`);
  // selected work
  $$('.card',$('#track')).forEach(c=>c.remove());
  buildStk();runStk();
@@ -833,6 +854,9 @@ $('#vpx').onclick=()=>closeOv(vpO);$('#vpp').onclick=()=>vpStep(-1);$('#vpnx').o
 
 /* clock */
 const clk=()=>{try{$('#clk').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}catch(e){}};clk();setInterval(clk,20000);
+/* running timecode in the hero, 25 fps */
+{const t0=performance.now(),tv=$('#tcv'),p2=n=>String(n).padStart(2,'0');const tick=()=>{const f=Math.floor((performance.now()-t0)/40);tv.textContent=`00:${p2(Math.floor(f/1500)%60)}:${p2(Math.floor(f/25)%60)}:${p2(f%25)}`;if(!RM)requestAnimationFrame(tick)};tick()}
+if(ME){const ln=$('h1 .ln>span');ln.innerHTML='The edit '+(/\.(mp4|webm|mov)$/i.test(ME)?`<span class="me"><video src="${ME}" muted loop playsinline autoplay aria-hidden="true"></video></span>`:`<span class="me"><img src="${ME}" alt="Hiten Bathla"></span>`)+' behind'}
 
 /* manifesto */
 const man=$('#man');
@@ -859,7 +883,7 @@ const t0=performance.now(),LD=RM?10:800;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv,.csi').forEach(el=>io.observe(el));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const to=+e.target.dataset.to,s=performance.now();
- (function f(n){const p=cl((n-s)/1700,0,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)})(s)}),{threshold:.5});
+ (function f(n){const p=cl((n-s)/1700,0,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,4))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(s)}),{threshold:.5});
 $$('.cnt').forEach(el=>co.observe(el));
 
 /* cursor, preview, magnet */
