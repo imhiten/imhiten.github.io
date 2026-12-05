@@ -102,7 +102,8 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .o3.tl b::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:6px;background:var(--acc);clip-path:polygon(0 0,100% 0,50% 100%)}
 @keyframes ph{to{left:94%}}
 @keyframes fl{50%{translate:0 -14px}}
-@media(max-width:1099px){.o3.rg,.o3.cp,.o3.tl{display:none}.o3.sp{left:auto;right:7%;top:96px;width:40px}.o3.dt{left:auto;right:10%;top:156px}}
+@media(max-width:1099px){.o3.sp{left:auto;right:7%;top:96px;width:40px}.o3.dt{left:auto;right:10%;top:156px}.o3.tl{left:var(--px);top:100px;width:110px;height:14px}.o3.cp{left:auto;right:5%;top:232px;width:42px}.o3.rg{left:7%;top:405px;width:56px}}
+@media(min-width:701px) and (max-width:1099px){.o3.sp{right:12%;top:200px;width:48px}.o3.cp{right:4%;top:270px;width:52px}.o3.dt{right:22%;top:320px}.o3.rg{left:8%;top:540px;width:72px}.o3.tl{width:140px}}
 .hero>*:not(.o3){position:relative;z-index:1}.hero>.stk{position:absolute}
 /* hero: Hiten as an animated character, standing next to "creators." */
 h1{position:relative}
@@ -351,7 +352,8 @@ a:hover>.ic .pb{opacity:1;scale:1}
 .stk .bar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;animation:stb 3.2s linear infinite}
 @keyframes stb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(min-width:1100px){.stk{display:block}}
-@media(max-width:860px){.hero{display:flex;flex-direction:column}.hero .meta{order:0}.hero h1{order:1;margin-bottom:3vh}.hero .rib{order:2;margin-top:0;margin-bottom:4vh}.hero .hrow{order:3}}
+@media(max-width:1099px){.hero{display:flex;flex-direction:column}.hero .meta{order:0}.hero h1{order:1;margin-bottom:3vh}.hero .rib{order:2;margin-top:0;margin-bottom:4vh}.hero .hrow{order:3}}
+@media(max-width:1099px){.hero .stk{display:block;position:relative;order:2;right:auto;top:auto;width:min(56vw,270px);margin:1vh auto calc(4vh + 18px)}.hero .rib{order:3}.hero .hrow{order:4}}
 
 /* hero ribbon */
 .rib{margin:6vh calc(-1*var(--px)) 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
@@ -899,9 +901,9 @@ $('#vpx').onclick=()=>closeOv(vpO);$('#vpp').onclick=()=>vpStep(-1);$('#vpnx').o
 /* place the character right after the word "creators." and leave room under it */
 function placeToon(){const t=$('#toon'),h=$('h1'),l3=$('h1 .ln:nth-child(3)'),sp=l3.firstElementChild;if(!t)return;h.style.paddingBottom='';
  const rg=document.createRange();rg.selectNodeContents(sp);const tw=rg.getBoundingClientRect().width,fs=parseFloat(getComputedStyle(h).fontSize),hr=h.getBoundingClientRect();
- const ph=innerWidth>860?$('#pitch').getBoundingClientRect():null;
+ const ph=innerWidth>1099?$('#pitch').getBoundingClientRect():null;
  t.style.left=Math.max(tw+fs*.1,ph?ph.right-hr.left+fs*.12:0)+'px';t.style.top=(l3.offsetTop-fs*.05)+'px';
- if(innerWidth<=860){const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}}
+ if(innerWidth<=1099){const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}}
 placeToon();addEventListener('resize',placeToon);document.fonts&&document.fonts.ready.then(placeToon);
 
 /* green-screen cutout: draw the character video to a canvas and make the green see-through */
