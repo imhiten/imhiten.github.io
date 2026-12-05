@@ -372,10 +372,10 @@ a:hover>.ic .pb{opacity:1;scale:1}
 .cc .ft{position:absolute;left:18px;bottom:18px;font-size:13px;font-weight:500;z-index:3;opacity:.9}
 #cs .cv .cc .nm{font-size:clamp(4rem,12vw,12rem)}
 #cs .cv .cc .fx{width:52%}
-@media(max-width:760px){.cc .fx{width:90%;right:5%;top:11%;bottom:27%}.cc .fx img{top:0;height:100%}.csi .cc .ft{display:none}.csi .cc .nm{bottom:14px}#cs .cv .cc .nm{bottom:calc(58px + .14em)}}
+@media(max-width:760px){.cc .hd span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cc .fx{width:90%;right:5%;top:11%;bottom:27%}.cc .fx img{top:0;height:100%}.csi .cc .ft{display:none}.csi .cc .nm{bottom:14px}#cs .cv .cc .nm{bottom:calc(58px + .14em)}}
 #cs .eds a{grid-template-columns:52px 64px minmax(0,1fr) 130px;align-items:center}
 #cs .eds a img{width:64px;height:80px;object-fit:cover;border-radius:2px}
-@media(max-width:760px){#cs .eds a{grid-template-columns:44px minmax(0,1fr) 60px}#cs .eds a>span:first-child{display:none}}
+@media(max-width:760px){#cs .eds a{grid-template-columns:44px minmax(0,1fr) 60px;gap:14px}#cs .eds a>span:first-child{display:none}#cs .eds a img{width:44px;height:55px}}
 
 /* archive hover preview shows the frame */
 #pv img{width:100%;height:100%;object-fit:cover;display:block}
@@ -448,7 +448,7 @@ a:hover>.ic .pb{opacity:1;scale:1}
  <div class="hs-hud"><span id="hsn">01 / 08</span><div class="tk"><i id="hsb"></i></div><span class="sc">Scroll</span><div class="hs-nb"><button id="hp" aria-label="Previous">←</button><button id="hn" aria-label="Next">→</button></div></div>
 </div></section>
 
-<section class="sec px" id="cases"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(04) — Case studies</div><h2 class="rv">Four <em>campaigns</em>,<br>up close.</h2></div><p class="rv">The brief, my role, and every edit in the series — open one to watch them all.</p></div>
+<section class="sec px" id="cases"><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(04) — Case studies</div><h2 class="rv">Five <em>campaigns</em>,<br>up close.</h2></div><p class="rv">The brief, my role, and every edit in the series — open one to watch them all.</p></div>
 <div class="cs" id="csl"></div></section>
 
 <section class="sec px dark xps" id="exp" data-dark><div class="sh"><div><div class="lbl rv" style="margin-bottom:18px">(05) — Experience</div><h2 class="rv">Six years.<br>Two <em>tracks.</em></h2></div><p class="rv">Leading an agency edit team on India's biggest creator campaigns, and growing channels from zero as an independent editor. <a class="lk" href="cv.html" target="_blank" rel="noopener" style="color:var(--bg)">View CV ↗</a></p></div>
@@ -516,6 +516,8 @@ const CAT={B:'Brand',A:'AI',G:'Gaming',C:'Creator',F:'Lifestyle',L:'Launch',S:'A
 const PAL={B:['#1c2c45','#f0ede6'],A:['#2f3a2b','#e9eedc'],G:['#3a1712','#f3e6de'],C:['#d9cfbd','#1a1814'],F:['#5a2c45','#f6e7ee'],L:['#c0391b','#fff4ef'],S:['#bdb6a6','#1a1814']};
 // Videos that live on YouTube: slug → YouTube video ID. Cover and player both come from YouTube.
 const YT={'souravnama-private-jet':'dkCIRXcNVWc','souravnama-scuba-diving':'mYUWOxgCJPI','souravnama-giant-roti':'sc1pIsdFrOQ','souravnama-snow-pool':'x-FJL5cKiqA','souravnama-hotel-washroom':'bldxyrT37Bg','souravnama-bungee-jumping':'I6VhEvsMwC4','souravnama-wedding-location':'c0PPuJIE7J4','souravnama-jaisalmer':'TShjllewP8A'};
+// Instagram reels: slug → reel code (the part after /reel/ in its link). Covers are in thumbs/ like the rest.
+const IG={'slayy-point-x-samsung-f1':'DSXm7aODwjk','slayy-point-x-samsung-f1-qualifying':'DSNBW2KkXU2','slayy-point-x-samsung-z-fold8':'DbICfvpRrTw','mythpat-x-google-android-land':'DTiO08kAj2x','mythpat-x-samsung-f1':'DSU-XOVDMFl','mythpat-x-google-gemini-live':'DHilHz5JnBT','mythpat-x-samsung-s23-fe':'C6dgETrrM72','mythpat-x-samsung-s25-edge':'DJ6nrtmBsiX','mythpat-x-samsung-nano-banana':'DU8cEdFgdH3','gamerfleet-x-samsung-z-fold8-ultra':'DbIL5ceJSo4','avantika-x-samsung-a57':'DXZNOScE-A5','avantika-x-chatgpt-timelines':'DaStZ9BzXKE','avantika-x-chatgpt-knows-everything':'Db5JRxlTejh','avantika-x-dot-and-key':'Dd3QFrEzW7K','avantika-x-prime-video':'DeENqLKuT8c','avantika-x-samsung-s26-ultra':'DeZHRsqgLA2','avantika-x-mars-cosmetics':'DfEz9pDTRds','avantika-x-chatgpt-golden-memories':'DfXEyXXT2wQ','sourav-x-youtube-recap':'Dgcdt4QKeZ9','sourav-x-samsung-s25-ultra-sale':'DeJpaw-ycRT','sourav-x-samsung-z-fold8-smart-switch':'DdtQh7xKf0p','sourav-x-realme-harry-potter':'Ddi1X0eqI-w','sourav-x-spider-man':'Dbx3SQuqVP-','sourav-x-samsung-z-fold8':'DbH4x0rqID2','sourav-x-samsung-s26-ultra':'DWdULsfERg0','sourav-x-samsung-z-fold7-veo3':'DVDOZX6ETuT','sourav-x-samsung-z-fold7-prank':'DTuZAAOkc2A','sourav-x-samsung-f1-abu-dhabi':'DSfMuOEEXec','sourav-x-samsung-s24-ultra':'DO5JOk7kcnj','sourav-x-samsung-s24':'DOxve10EXF4','sourav-x-youtube-fanfest-vlog':'DOtN03VE6us','sourav-x-samsung-s25-fe':'DONhreGkavd','sourav-x-samsung-z-fold7':'DNnKDEsy6ph','sourav-x-samsung-z-fold7-real-gamer':'DL6cweYyDg5','sourav-x-vida-vx2':'DLzwJjdyaUL','sourav-x-samsung-s25-edge':'DKHYkaYyHUj','sourav-x-samsung-s25-edge-stolen':'DJ6n4wCy3ux','sourav-x-samsung-s24-ultra-no1':'DJGyalGyCl0','sourav-x-samsung-s24-fe':'DI_HYcvt90u','sourav-x-samsung-s25-ultra':'DHNu7b6yA7c','sourav-x-samsung-s25-gaming':'DFKDVTDS4Xb'};
 // year | slug | title | cat | client | creator
 const RAW=`2026|samsung-z-fold-7-campaign-2|Samsung Z Fold 7 — Campaign II|B|Samsung|
 2026|f1-x-samsung|F1 × Samsung|B|Samsung|
@@ -552,6 +554,27 @@ const RAW=`2026|samsung-z-fold-7-campaign-2|Samsung Z Fold 7 — Campaign II|B|S
 2026|opraah-x-bali|Opraah — Bali|S|Opraah|
 2026|womens-day|Women's Day|S|Opraah|
 2026|techno-x-android-land|Techno Gamerz × Android Land|G||Techno Gamerz
+2026|slayy-point-x-samsung-z-fold8|Slayy Point × Samsung — Z Fold8|B|Samsung|Slayy Point
+2026|mythpat-x-google-android-land|Mythpat × Google — Android Land|B|Google|Mythpat
+2026|mythpat-x-samsung-nano-banana|Mythpat × Samsung — Nano Banana Bike|B|Samsung|Mythpat
+2026|gamerfleet-x-samsung-z-fold8-ultra|GamerFleet × Samsung — Z Fold8 Ultra|B|Samsung|GamerFleet
+2026|avantika-x-samsung-a57|Avantika × Samsung — A57 Nightography|B|Samsung|Avantika
+2026|avantika-x-chatgpt-timelines|Avantika × ChatGPT — Every Timeline|A|ChatGPT|Avantika
+2026|avantika-x-chatgpt-knows-everything|Avantika × ChatGPT — Knows Everything|A|ChatGPT|Avantika
+2026|avantika-x-dot-and-key|Avantika × Dot & Key|B|Dot & Key|Avantika
+2026|avantika-x-prime-video|Avantika × Prime Video|B|Prime Video|Avantika
+2026|avantika-x-samsung-s26-ultra|Avantika × Samsung — S26 Ultra Privacy Display|B|Samsung|Avantika
+2026|avantika-x-mars-cosmetics|Avantika × MARS Cosmetics|B|MARS Cosmetics|Avantika
+2026|avantika-x-chatgpt-golden-memories|Avantika × ChatGPT — Golden Memories|A|ChatGPT|Avantika
+2026|sourav-x-youtube-recap|Sourav Joshi × YouTube Recap|B|YouTube|Sourav Joshi
+2026|sourav-x-samsung-s25-ultra-sale|Sourav Joshi × Samsung — S25 Ultra Festival Deal|B|Samsung|Sourav Joshi
+2026|sourav-x-samsung-z-fold8-smart-switch|Sourav Joshi × Samsung — Z Fold8 Smart Switch|B|Samsung|Sourav Joshi
+2026|sourav-x-realme-harry-potter|Sourav Joshi × Realme — Harry Potter Bus Tour|B|Realme|Sourav Joshi
+2026|sourav-x-spider-man|Sourav Joshi × Spider-Man: Brand New Day|B|Spider-Man: Brand New Day|Sourav Joshi
+2026|sourav-x-samsung-z-fold8|Sourav Joshi × Samsung — Z Fold8|B|Samsung|Sourav Joshi
+2026|sourav-x-samsung-s26-ultra|Sourav Joshi × Samsung — S26 Ultra|B|Samsung|Sourav Joshi
+2026|sourav-x-samsung-z-fold7-veo3|Sourav Joshi × Samsung — Veo 3 on Z Fold7|B|Samsung|Sourav Joshi
+2026|sourav-x-samsung-z-fold7-prank|Sourav Joshi × Samsung — Nano Banana Prank|B|Samsung|Sourav Joshi
 2025|souravnama-private-jet|Souravnama — Private Jet, 35M Celebration|B|iQOO|Sourav Joshi
 2025|souravnama-scuba-diving|Souravnama — Scuba Diving|B|iQOO|Sourav Joshi
 2025|souravnama-giant-roti|Souravnama — The Giant Roti|B|iQOO|Sourav Joshi
@@ -559,6 +582,25 @@ const RAW=`2026|samsung-z-fold-7-campaign-2|Samsung Z Fold 7 — Campaign II|B|S
 2025|souravnama-bungee-jumping|Souravnama — Bungee Jumping|B|iQOO|Sourav Joshi
 2025|souravnama-wedding-location|Souravnama — Destination Wedding Location|B|iQOO|Sourav Joshi
 2025|souravnama-jaisalmer|Souravnama — Wedding Venue, Jaisalmer|B|iQOO|Sourav Joshi
+2025|slayy-point-x-samsung-f1|Slayy Point × Samsung — F1, Abu Dhabi|B|Samsung|Slayy Point
+2025|slayy-point-x-samsung-f1-qualifying|Slayy Point × Samsung — F1 Qualifying|B|Samsung|Slayy Point
+2025|mythpat-x-samsung-f1|Mythpat × Samsung — F1 Car|B|Samsung|Mythpat
+2025|mythpat-x-google-gemini-live|Mythpat × Google — Gemini Live|B|Google|Mythpat
+2025|mythpat-x-samsung-s25-edge|Mythpat × Samsung — S25 Edge|B|Samsung|Mythpat
+2025|sourav-x-samsung-f1-abu-dhabi|Sourav Joshi × Samsung — First F1 Race|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-s24-ultra|Sourav Joshi × Samsung — S24 Ultra|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-s24|Sourav Joshi × Samsung — Galaxy S24|B|Samsung|Sourav Joshi
+2025|sourav-x-youtube-fanfest-vlog|Sourav Joshi × YouTube Fanfest Vlog|B|YouTube|Sourav Joshi
+2025|sourav-x-samsung-s25-fe|Sourav Joshi × Samsung — S25 FE|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-z-fold7|Sourav Joshi × Samsung — Z Fold7|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-z-fold7-real-gamer|Sourav Joshi × Samsung — Who's the Real Gamer?|B|Samsung|Sourav Joshi
+2025|sourav-x-vida-vx2|Sourav Joshi × VIDA — VX2|B|VIDA|Sourav Joshi
+2025|sourav-x-samsung-s25-edge|Sourav Joshi × Samsung — S25 Edge|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-s25-edge-stolen|Sourav Joshi × Samsung — S25 Edge, Stolen|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-s24-ultra-no1|Sourav Joshi × Samsung — S24 Ultra, No. 1|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-s24-fe|Sourav Joshi × Samsung — S24 FE|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-s25-ultra|Sourav Joshi × Samsung — S25 Ultra|B|Samsung|Sourav Joshi
+2025|sourav-x-samsung-s25-gaming|Sourav Joshi × Samsung — Gaming Phone|B|Samsung|Sourav Joshi
 2024|creators-rumble-opgamingin-ip-trailer-edit|Creators Rumble — IP Trailer|L|Opgaming.in|
 2024|creators-rumble-opgamingin-ip-teaser|Creators Rumble — Teaser|L|Opgaming.in|
 2024|techno-gamerz-x-tumbad-reel-edit|Techno Gamerz × Tumbad|G|Tumbad|Techno Gamerz
@@ -595,12 +637,13 @@ const RAW=`2026|samsung-z-fold-7-campaign-2|Samsung Z Fold 7 — Campaign II|B|S
 2024|gaming-pc-reel-for-opgamingin|Gaming PC — Opgaming.in|G|Opgaming.in|
 2024|national-gaming-day-reel-for-opgamingin|National Gaming Day — Opgaming.in|G|Opgaming.in|
 2024|opraahfx-x-meta-event-reel-edit|OpraahFX × Meta — Event Reel|B|Meta|
+2024|mythpat-x-samsung-s23-fe|Mythpat × Samsung — Galaxy S23 FE|B|Samsung|Mythpat
 2023|editing-random-frames|Random Frames|S||
 2023|jahnvi-kapoor-magazine-cover|Janhvi Kapoor — Magazine Cover|F||Janhvi Kapoor`;
-const WORK=RAW.trim().split('\n').map(l=>{const[y,slug,t,c,cl,cr]=l.split('|'),yt=YT[slug];if(yt)return{y,slug,t,c,cl,cr,yt,url:'https://www.youtube.com/watch?v='+yt,src:'',th:`https://i.ytimg.com/vi/${yt}/hq720.jpg`,sm:`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`,vid:yt,wide:true};return{y,slug,t,c,cl,cr,url:OLD+slug,src:VIDEOS[slug]||'',th:THUMBS+slug+'.jpg',sm:THUMBS+'s/'+slug+'.jpg',vid:PLAYER[slug]||'',wide:WIDE.includes(slug)}});
+const WORK=RAW.trim().split('\n').map(l=>{const[y,slug,t,c,cl,cr]=l.split('|'),yt=YT[slug];const ig=IG[slug];if(ig)return{y,slug,t,c,cl,cr,ig,url:'https://www.instagram.com/reel/'+ig+'/',src:'',th:THUMBS+slug+'.jpg',sm:THUMBS+'s/'+slug+'.jpg',vid:ig,wide:false};if(yt)return{y,slug,t,c,cl,cr,yt,url:'https://www.youtube.com/watch?v='+yt,src:'',th:`https://i.ytimg.com/vi/${yt}/hq720.jpg`,sm:`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`,vid:yt,wide:true};return{y,slug,t,c,cl,cr,url:OLD+slug,src:VIDEOS[slug]||'',th:THUMBS+slug+'.jpg',sm:THUMBS+'s/'+slug+'.jpg',vid:PLAYER[slug]||'',wide:WIDE.includes(slug)}});
 const W=s=>WORK.find(w=>w.slug===s);
-const BRANDS=['Samsung','Realme','ChatGPT','F1','Ray-Ban Meta','Meta','Coca-Cola','Seiko','Bata','HP Omen','iQOO','Meesho','Swiss Beauty','Dot & Key','Wargaming','YouTube FanFest'];
-const CREATORS=[['Techno Gamerz','Gaming','techno-gamerz-40-million-appreciation-reel-edit'],['Sourav Joshi','Vlogs','sourav-joshi-x-samsung'],['GamerFleet','Gaming','gamerfleet-x-world-of-warship-video-edit'],['Desigamers1','Gaming','desigamers1-16-million-subscribers-reel-edit'],['Keerthy Suresh','Film','keerthy-suresh-x-samsung'],['Janhvi Kapoor','Film','jahnvi-kapoor-magazine-cover'],['Esha Gupta','Film','esha-gupta-reel-edit'],['owais_op','Gaming','owais-op-journey-reel-edit'],['Anuj Rehan','Tech','anuj-rehan-x-samsung'],['Deepika Pilli','Entertainment','deepika-pilli-x-samsung'],['Pranav Panpalia','Vlogs','pranav-panpalia-mini-vlog-edit-ep-1'],['Aditya Bhalla','Lifestyle','aditya-bhalla-x-bata-branded-reel-edit'],['Sanskar','Fashion','sanskar-x-seiko'],['Evaxfried','Food','evaxfried-x-cocacola-reel-edit'],['Sooneta','Lifestyle','sooneta-x-samsung'],['Dhairya','Gaming','dhairya-x-opcapin-live-stream-highlight-edit'],['Kamla','Gaming','kamla-x-opgaming-creators-reel-edit'],['Amanjot','Creator','amanjot-x-chatgpt'],['Simran','Creator','simran-x-chatgpt'],['Hr_lyricals','Music','hr-lyricals-reel-edit']];
+const BRANDS=['Samsung','Realme','ChatGPT','Google','Prime Video','Spider-Man: Brand New Day','MARS Cosmetics','VIDA','YouTube','F1','Ray-Ban Meta','Meta','Coca-Cola','Seiko','Bata','HP Omen','iQOO','Meesho','Swiss Beauty','Dot & Key','Wargaming','YouTube FanFest'];
+const CREATORS=[['Techno Gamerz','Gaming','techno-gamerz-40-million-appreciation-reel-edit'],['Sourav Joshi','Vlogs','sourav-x-samsung-s25-gaming'],['Mythpat','Gaming','mythpat-x-samsung-nano-banana'],['Slayy Point','Entertainment','slayy-point-x-samsung-z-fold8'],['Avantika','Lifestyle','avantika-x-mars-cosmetics'],['GamerFleet','Gaming','gamerfleet-x-world-of-warship-video-edit'],['Desigamers1','Gaming','desigamers1-16-million-subscribers-reel-edit'],['Keerthy Suresh','Film','keerthy-suresh-x-samsung'],['Janhvi Kapoor','Film','jahnvi-kapoor-magazine-cover'],['Esha Gupta','Film','esha-gupta-reel-edit'],['owais_op','Gaming','owais-op-journey-reel-edit'],['Anuj Rehan','Tech','anuj-rehan-x-samsung'],['Deepika Pilli','Entertainment','deepika-pilli-x-samsung'],['Pranav Panpalia','Vlogs','pranav-panpalia-mini-vlog-edit-ep-1'],['Aditya Bhalla','Lifestyle','aditya-bhalla-x-bata-branded-reel-edit'],['Sanskar','Fashion','sanskar-x-seiko'],['Evaxfried','Food','evaxfried-x-cocacola-reel-edit'],['Sooneta','Lifestyle','sooneta-x-samsung'],['Dhairya','Gaming','dhairya-x-opcapin-live-stream-highlight-edit'],['Kamla','Gaming','kamla-x-opgaming-creators-reel-edit'],['Amanjot','Creator','amanjot-x-chatgpt'],['Simran','Creator','simran-x-chatgpt'],['Hr_lyricals','Music','hr-lyricals-reel-edit']];
 const CASES=[
  {id:'samsung',t:'Samsung Galaxy flagships',k:'Samsung',role:'Editing Lead — Z Fold 7, A57 5G',sub:'Five flagship launches. 50+ creators each. One voice.',c:'B',
   story:'Five flagship campaigns — Galaxy S25 Ultra, Z Fold 7, A57 5G, A56 5G and S26 Ultra — each with 50+ creators. The same phone had to land with tech, vlog, film and lifestyle audiences without feeling like fifty separate ads. As Editing Lead on Z Fold 7 and A57 5G, I ran teams of 10–15 editors, set the house style and owned QC and on-time delivery.',
@@ -608,6 +651,9 @@ const CASES=[
  {id:'souravnama',t:'Souravnama, with iQOO',k:'Souravnama',role:'Editor across the whole series — intro, brand integrations, revisions',sub:'Eight vlogs. One phone brand. 75M+ views.',c:'C',
   story:'Souravnama is an OpraahFX IP with Sourav Joshi, made as part of a deal with iQOO. It runs as eight vlogs on his own channel, from a private-jet surprise to a wedding-venue hunt in Jaisalmer, and carries the Z10R, Z10 and iQOO 15 phones. I worked on the whole series as editor. I created the intro, edited the iQOO integration into every episode and handled the revisions, which often ran across the full vlog. Every version went through me before it went back to the brand. I also edited the integrations for Instagram. The eight episodes had more than 75 million YouTube views between them by December 2026.',
   slugs:['souravnama-private-jet','souravnama-scuba-diving','souravnama-giant-roti','souravnama-snow-pool','souravnama-hotel-washroom','souravnama-bungee-jumping','souravnama-wedding-location','souravnama-jaisalmer','iqoo-souravnama-intro']},
+ {id:'sourav',t:'Sourav Joshi\'s brand reels',k:'Sourav Joshi',role:'Editor — full edit on every reel',sub:'23 brand reels on Instagram. 17.8M likes.',c:'L',
+  story:'I edit Sourav Joshi\'s brand reels for Instagram at OpraahFX, with the full edit on each one. These 23 run from January 2025 to December 2026: mostly Samsung launches from the Galaxy S24 to the Z Fold8 and S26 Ultra, plus Realme\'s Harry Potter bus tour, Spider-Man: Brand New Day, VIDA and YouTube. Together they had more than 17.8 million likes by December 2026.',
+  slugs:['sourav-x-samsung-s25-gaming','sourav-x-samsung-s24','sourav-x-samsung-z-fold7-real-gamer','sourav-x-samsung-s26-ultra','sourav-x-samsung-z-fold7','sourav-x-samsung-s25-edge-stolen','sourav-x-samsung-s24-ultra','sourav-x-samsung-z-fold8','sourav-x-samsung-f1-abu-dhabi','sourav-x-samsung-s25-ultra-sale','sourav-x-samsung-s25-edge','sourav-x-samsung-s24-fe','sourav-x-samsung-z-fold7-prank','sourav-x-youtube-fanfest-vlog','sourav-x-realme-harry-potter','sourav-x-vida-vx2','sourav-x-samsung-s25-ultra','sourav-x-samsung-z-fold8-smart-switch','sourav-x-samsung-s24-ultra-no1','sourav-x-spider-man','sourav-x-samsung-z-fold7-veo3','sourav-x-samsung-s25-fe','sourav-x-youtube-recap']},
  {id:'chatgpt',t:'ChatGPT, made personal',k:'ChatGPT',role:'Editing Lead',sub:'An AI product, told through real people.',c:'A',
   story:'A series where creators show how they actually use ChatGPT. The challenge: make software feel human and specific. Each edit is built around one real moment of use, paced like a story rather than a demo. Over 1.5 years I built and led the editing team behind the series, which has generated billions of cumulative views.',
   slugs:['pranav-x-chatgpt','amanjot-x-chatgpt','simran-x-chatgpt','hiten-x-chatgpt-1','hiten-x-chatgpt-2','ai-logo-reel']},
@@ -617,15 +663,15 @@ const CASES=[
 ];
 /* audience modes — shareable as  #for-brands  #for-creators  #for-agencies  #for-hiring */
 const MODES={
- all:{chip:'Everyone',kick:'Video editor & creative lead',pitch:'Six years editing short-form video for India\'s biggest creators and brands — Samsung, ChatGPT, Coca-Cola, Techno Gamerz, Sourav Joshi and more. Editing Lead at OpraahFX.',cta1:'See the work',cta2:'Work with me',nav:'Available for work',mag:'Start a project',cats:'BGACFL',cases:['samsung','souravnama','gaming','chatgpt'],sv:'',
+ all:{chip:'Everyone',kick:'Video editor & creative lead',pitch:'Six years editing short-form video for India\'s biggest creators and brands — Samsung, ChatGPT, Coca-Cola, Techno Gamerz, Sourav Joshi and more. Editing Lead at OpraahFX.',cta1:'See the work',cta2:'Work with me',nav:'Available for work',mag:'Start a project',cats:'BGACFL',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'',
   pick:['f1-x-samsung','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','rayban-meta-x-opraah','sourav-joshi-x-samsung','evaxfried-x-cocacola-reel-edit','creators-rumble-opgamingin-ip-trailer-edit','sanskar-x-seiko']},
- brands:{chip:'Brands',kick:'For brands & marketing teams',pitch:'Creator-led campaigns for Samsung, ChatGPT, Coca-Cola, Ray-Ban Meta and Seiko — edited so the product feels native to the feed, not like an ad break.',cta1:'See brand work',cta2:'Brief me on a campaign',nav:'Taking campaign briefs',mag:'Brief me',filter:'B',cases:['samsung','souravnama','chatgpt','gaming'],sv:'b',
+ brands:{chip:'Brands',kick:'For brands & marketing teams',pitch:'Creator-led campaigns for Samsung, ChatGPT, Coca-Cola, Ray-Ban Meta and Seiko — edited so the product feels native to the feed, not like an ad break.',cta1:'See brand work',cta2:'Brief me on a campaign',nav:'Taking campaign briefs',mag:'Brief me',filter:'B',cases:['samsung','sourav','souravnama','chatgpt','gaming'],sv:'b',
   pick:['samsung-z-fold-7-campaign-edit','f1-x-samsung','pranav-x-chatgpt','rayban-meta-x-opraah','evaxfried-x-cocacola-reel-edit','sanskar-x-seiko','techno-gamerz-x-hp-omen-reel-edit','aditya-bhalla-x-bata-branded-reel-edit']},
- creators:{chip:'Creators',kick:'For creators & channels',pitch:'I\'ve edited for Techno Gamerz, Sourav Joshi, GamerFleet, Desigamers1 and more. I know how your audience watches — and how to keep them past the first second.',cta1:'See creator edits',cta2:'Let\'s grow your channel',nav:'Open for creators',mag:'Let\'s talk',filter:'G',cases:['souravnama','gaming','samsung','chatgpt'],sv:'c',
+ creators:{chip:'Creators',kick:'For creators & channels',pitch:'I\'ve edited for Techno Gamerz, Sourav Joshi, GamerFleet, Desigamers1 and more. I know how your audience watches — and how to keep them past the first second.',cta1:'See creator edits',cta2:'Let\'s grow your channel',nav:'Open for creators',mag:'Let\'s talk',filter:'G',cases:['sourav','souravnama','gaming','samsung','chatgpt'],sv:'c',
   pick:['techno-gamerz-40-million-appreciation-reel-edit','desigamers1-16-million-subscribers-reel-edit','sourav-x-yt-fanfest','owais-op-journey-reel-edit','gamerfleet-x-world-of-warship-video-edit','pranav-panpalia-mini-vlog-edit-ep-1','sanskar-fashion-reel2','esha-gupta-reel-edit']},
- agencies:{chip:'Agencies',kick:'For agencies & production houses',pitch:'Editing Lead at an influencer agency: multi-creator campaigns, tight turnarounds and a consistent house style across 70+ deliverables — brands, gaming, fashion and AI.',cta1:'See campaign work',cta2:'Talk capacity & rates',nav:'Open to partnerships',mag:'Talk capacity',filter:'',cases:['samsung','souravnama','gaming','chatgpt'],sv:'a',
+ agencies:{chip:'Agencies',kick:'For agencies & production houses',pitch:'Editing Lead at an influencer agency: multi-creator campaigns, tight turnarounds and a consistent house style across 70+ deliverables — brands, gaming, fashion and AI.',cta1:'See campaign work',cta2:'Talk capacity & rates',nav:'Open to partnerships',mag:'Talk capacity',filter:'',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'a',
   pick:['samsung-z-fold-7-campaign-2','sourav-joshi-x-samsung','keerthy-suresh-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','microdrama-ep1-opraahfx','opraah-x-swiss-beauty','meesho-x-opglamin-reel-edit','dot-n-key-x-opraah']},
- hiring:{chip:'Hiring teams',kick:'For hiring teams',pitch:'Editing Lead at OpraahFX with six years in short-form. I\'ve run teams of 10–15 editors on Samsung launches and built the edit team behind ChatGPT\'s creator series — billions of views. Open to senior editor and creative director roles.',cta1:'See best work',cta2:'Get my CV',cta2to:'cv.html',nav:'Open to roles',mag:'Hire me',filter:'',cases:['samsung','souravnama','gaming','chatgpt'],sv:'r',
+ hiring:{chip:'Hiring teams',kick:'For hiring teams',pitch:'Editing Lead at OpraahFX with six years in short-form. I\'ve run teams of 10–15 editors on Samsung launches and built the edit team behind ChatGPT\'s creator series — billions of views. Open to senior editor and creative director roles.',cta1:'See best work',cta2:'Get my CV',cta2to:'cv.html',nav:'Open to roles',mag:'Hire me',filter:'',cases:['samsung','sourav','souravnama','gaming','chatgpt'],sv:'r',
   pick:['samsung-z-fold-7-campaign-edit','techno-gamerz-40-million-appreciation-reel-edit','pranav-x-chatgpt','f1-x-samsung','creators-rumble-opgamingin-ip-trailer-edit','rayban-meta-x-opraah','microdrama-ep1-opraahfx','ai-logo-reel']}
 };
 /* results — the big numbers near the top. [number, what it counts, where it comes from] */
@@ -638,7 +684,7 @@ const RESULTS=[
 /* experience — shown in the Experience section */
 const EXPERIENCE=[
  {when:'2024 — Now',role:'Editing Lead',org:'OpraahFX',note:'Influencer marketing agency · OP Gaming, OP Cap, OP Glam, Oh So Funny',
-  pts:['Editing Lead on Samsung Galaxy Z Fold 7 and A57 5G — teams of 10–15 editors, workflow, QC and on-time delivery across 50+ creators.','Built the editing team for the ChatGPT creator series from the ground up; billions of cumulative views over 1.5 years.','Cut creator edits live at the Samsung S25 Ultra launch event while leading the team.','Creators Rumble — every trailer and teaser, plus promos and event creatives, for the agency\'s flagship Minecraft IP.','Sourav Joshi — editor for his brand videos and Reels, including the intro, iQOO integrations and brand revisions across the whole Souravnama series (75M+ YouTube views).']},
+  pts:['Editing Lead on Samsung Galaxy Z Fold 7 and A57 5G — teams of 10–15 editors, workflow, QC and on-time delivery across 50+ creators.','Built the editing team for the ChatGPT creator series from the ground up; billions of cumulative views over 1.5 years.','Cut creator edits live at the Samsung S25 Ultra launch event while leading the team.','Creators Rumble — every trailer and teaser, plus promos and event creatives, for the agency\'s flagship Minecraft IP.','Sourav Joshi — full edits on his Instagram brand reels (17.8M+ likes on the 23 shown here), and the intro, iQOO integrations and brand revisions across the whole Souravnama series (75M+ YouTube views).']},
  {when:'2020 — Now',role:'Freelance editor & producer',org:'Independent',note:'YouTube, Instagram and short-form',
   pts:['Craftshala — grew the channel from 0 to 2.94M YouTube subscribers and 0 to 410K Instagram followers.','Sanskar Inframe — grew a fashion page from 70K to 420K followers.','Simran Bathla, Kritids, Immunewolf, Gupshupp, Chef Chhaya and more.']}
 ];
@@ -668,7 +714,8 @@ $('#pc').innerHTML=dup(CREATORS.map(c=>c[0])).map(b=>`<span>${esc(b)}</span>`).j
 $('#roll').innerHTML=dup(WORK.map(w=>`<div><small>${CAT[w.c]} — ${w.y}</small><b>${esc(w.t)}</b></div>`)).join('');
 $('#ros').innerHTML=CREATORS.map(c=>`<a href="${OLD+c[2]}" target="_blank" rel="noopener" data-cursor="Watch"${W(c[2])?playAttr(W(c[2]),'one'):''}><b>${esc(c[0])}</b><span>${c[1]}</span></a>`).join('');
 const words=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-const nw=n=>n<20?words[n]:tens[Math.floor(n/10)]+(n%10?'-'+words[n%10].toLowerCase():'');
+const nw0=n=>n<20?words[n]:tens[Math.floor(n/10)]+(n%10?'-'+words[n%10].toLowerCase():'');
+const nw=n=>n<100?nw0(n):words[Math.floor(n/100)]+' hundred'+(n%100?' and '+nw0(n%100).toLowerCase():'');
 $('#rbig').textContent=nw(WORK.length);
 $('#why1').textContent=`${CREATORS.length}+ creators across gaming, vlogs, film, fashion and food. I edit in each audience's language, so integrations land instead of getting skipped.`;
 const withTh=WORK.filter(w=>w.th);
@@ -773,11 +820,11 @@ function setFor(name,slug){
  return [slug]}
 function vpShow(){const w=W(vpList[vpI]);if(!w)return;const f=$('#vpf');
  f.className='vp-f'+(w.wide?' wide':'');f.style.backgroundImage=`url("${w.th}")`;
- f.innerHTML=`<iframe src="${w.yt?`https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0`:embed(w.vid)}" title="${esc(w.t)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+ f.innerHTML=`<iframe src="${w.ig?`https://www.instagram.com/reel/${w.ig}/embed/`:w.yt?`https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0`:embed(w.vid)}" title="${esc(w.t)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
  $('#vpn').textContent=vpList.length>1?pad(vpI+1)+' / '+pad(vpList.length):'Now playing';
  $('#vpc').textContent=CAT[w.c]+' — '+w.y;$('#vpt').textContent=w.t;
  $('#vpd').textContent=[w.cl&&('Client: '+w.cl),w.cr&&('Creator: '+w.cr)].filter(Boolean).join(' · ')||'Edited by Hiten Bathla';
- $('#vpo').href=w.url;$('#vpo').textContent=w.yt?'Open on YouTube ↗':'Open on old portfolio ↗';$('#vpp').disabled=$('#vpnx').disabled=vpList.length<2}
+ $('#vpo').href=w.url;$('#vpo').textContent=w.ig?'Open on Instagram ↗':w.yt?'Open on YouTube ↗':'Open on old portfolio ↗';$('#vpp').disabled=$('#vpnx').disabled=vpList.length<2}
 function vpStep(d){if(vpList.length<2)return;vpI=(vpI+d+vpList.length)%vpList.length;vpShow()}
 function vpOpen(slug,set){vpList=setFor(set,slug).filter(s=>W(s)&&W(s).vid);vpI=Math.max(0,vpList.indexOf(slug));if(!vpList.length)return false;
  if(!vpO.classList.contains('open'))lastFocus=document.activeElement;vpShow();openOv(vpO);$('#vpx').focus({preventScroll:true});return true}
