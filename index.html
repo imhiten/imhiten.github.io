@@ -109,7 +109,7 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .hero>*:not(.o3){position:relative;z-index:1}.hero>.stk{position:absolute}
 /* hero: Hiten as an animated character, standing next to "creators." */
 h1{position:relative}
-.toon{position:absolute;left:0;top:0;height:3.5em;aspect-ratio:3/4;opacity:0;translate:-40% 0;transition:opacity .8s 1.15s,translate 1.4s cubic-bezier(.2,1.1,.3,1) 1.15s}
+.toon{position:absolute;left:0;top:0;height:3.95em;aspect-ratio:3/4;opacity:0;translate:-40% 0;transition:opacity .8s 1.15s,translate 1.4s cubic-bezier(.2,1.1,.3,1) 1.15s}
 .ready .toon{opacity:1;translate:0 0}
 .toon .tb{opacity:0}.ready .toon .tb{animation:tb 5s ease-in-out 2.4s infinite}
 .toon .av3{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -120,7 +120,7 @@ h1{position:relative}
 @keyframes wv{0%,58%,100%{rotate:0deg}64%{rotate:20deg}70%{rotate:-12deg}76%{rotate:18deg}82%{rotate:-8deg}90%{rotate:0deg}}
 .tb{position:absolute;left:64%;top:9%;white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:max(11px,.085em);letter-spacing:.02em;line-height:1;background:var(--ink);color:var(--bg);padding:.7em 1em;border-radius:99px 99px 99px 4px;animation:tb 5s ease-in-out infinite}
 @keyframes tb{0%,55%,100%{opacity:0;translate:0 6px}62%,92%{opacity:1;translate:0 0}}
-@media(max-width:700px){.toon{height:5.2em}}
+@media(max-width:700px){.toon{height:5.9em}}
 .me{display:inline-block;vertical-align:-.06em;height:.74em;aspect-ratio:1.45;margin:0 .1em;border-radius:99px;overflow:hidden;background:var(--line)}
 .me img,.me video{width:100%;height:100%;object-fit:cover;display:block}
 .ln>span{display:block;transform:translateY(110%);transition:transform 1.25s var(--e);transition-delay:calc(var(--i)*.1s)}
@@ -355,7 +355,7 @@ a:hover>.ic .pb{opacity:1;scale:1}
 @keyframes stb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 @media all{.hero{display:flex;flex-direction:column}.hero .meta{order:0}.hero h1{order:1;margin-bottom:3vh}.hero .rib{order:2;margin-top:0;margin-bottom:4vh}.hero .hrow{order:3}}
-@media all{.hero .stk{display:block;position:relative;order:2;right:auto;top:auto;width:min(56vw,clamp(270px,22vw,320px));margin:calc(3vh + 36px) auto calc(4vh + 18px)}.hero .rib{order:3}.hero .hrow{order:4}}
+@media all{.hero .stk{display:block;position:relative;order:2;right:auto;top:auto;width:min(56vw,clamp(270px,22vw,320px));margin:0 auto calc(4vh + 18px)}.hero .rib{order:3}.hero .hrow{order:4}}
 
 /* hero ribbon */
 .rib{margin:6vh calc(-1*var(--px)) 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
@@ -905,8 +905,8 @@ $('#vpx').onclick=()=>closeOv(vpO);$('#vpp').onclick=()=>vpStep(-1);$('#vpnx').o
 function placeToon(){const t=$('#toon'),h=$('h1'),l3=$('h1 .ln:nth-child(3)'),sp=l3.firstElementChild;if(!t)return;h.style.paddingBottom='';
  const rg=document.createRange();rg.selectNodeContents(sp);const tw=rg.getBoundingClientRect().width,fs=parseFloat(getComputedStyle(h).fontSize);
  if(innerWidth<=700){/* phone: centered under the headline */t.style.left=Math.max(0,(h.clientWidth-t.offsetWidth)/2)+'px';t.style.top=(l3.offsetTop+l3.offsetHeight*.92-fs*.75)+'px'}
- else{t.style.left=(tw+fs*.1)+'px';t.style.top=(l3.offsetTop-fs*.45)+'px'}
- const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}
+ else{/* toward the center, above the slides, without the character touching "creators." */const tW=t.offsetWidth;t.style.left=Math.max(tw+fs*.05-tW*.3,(h.clientWidth-tW)/2)+'px';t.style.top=(l3.offsetTop-fs*.45)+'px'}
+ const over=t.offsetTop+t.offsetHeight*.79-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}
 /* put each 3D element only in empty space: never over text, the character, or the videos */
 function placeO3(){const hero=$('.hero');if(!hero)return;const H=hero.getBoundingClientRect(),W=H.width,px=parseFloat(getComputedStyle(hero).paddingLeft)||20;
  const R=b=>({l:b.left-H.left,t:b.top-H.top,r:b.right-H.left,b:b.bottom-H.top});
