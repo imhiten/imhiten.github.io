@@ -90,11 +90,11 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .o3.cp .arm{transform-box:view-box;transform-origin:4px 21px;animation:clap 4.5s ease-in-out infinite}
 @keyframes clap{0%,70%,100%{rotate:0deg}78%,86%{rotate:-24deg}90%{rotate:0deg}}
 /* film reel, spinning in perspective */
-.o3.rg{left:85%;top:215px;width:clamp(64px,6.4vw,108px);aspect-ratio:1;filter:drop-shadow(0 18px 16px rgba(19,18,17,.28))}
+.o3.rg{left:71%;top:61%;width:clamp(64px,6.4vw,108px);aspect-ratio:1;filter:drop-shadow(0 18px 16px rgba(19,18,17,.28))}
 .o3.rg svg{transform:perspective(500px) rotateY(28deg) rotateX(14deg);animation:reel 9s linear infinite}
 @keyframes reel{to{transform:perspective(500px) rotateY(28deg) rotateX(14deg) rotateZ(360deg)}}
 /* keyframe diamond */
-.o3.dt{left:77%;top:300px;width:clamp(16px,1.5vw,24px);aspect-ratio:1;border-radius:3px;rotate:45deg;background:linear-gradient(135deg,#f6dcd2,#e8664a 45%,#8f2a14);box-shadow:4px 10px 14px -4px rgba(110,35,15,.45);animation:fl 6s ease-in-out -2s infinite}
+.o3.dt{left:84%;top:63%;width:clamp(16px,1.5vw,24px);aspect-ratio:1;border-radius:3px;rotate:45deg;background:linear-gradient(135deg,#f6dcd2,#e8664a 45%,#8f2a14);box-shadow:4px 10px 14px -4px rgba(110,35,15,.45);animation:fl 6s ease-in-out -2s infinite}
 /* mini timeline with a moving playhead */
 .o3.tl{left:61%;top:13%;width:clamp(120px,11vw,180px);height:16px;display:flex;gap:3px;padding:3px;border-radius:5px;background:linear-gradient(#fbfaf7,#e2ddd2);box-shadow:0 14px 22px -12px rgba(19,18,17,.35),inset 0 1px 0 #fff;animation:fl 10s ease-in-out -5s infinite}
 .o3.tl i{width:var(--w);border-radius:2px;background:linear-gradient(color-mix(in srgb,var(--c) 75%,#fff),var(--c))}
@@ -899,18 +899,11 @@ $('#vpx').onclick=()=>closeOv(vpO);$('#vpp').onclick=()=>vpStep(-1);$('#vpnx').o
 /* clock */
 
 /* place the character right after the word "creators." and leave room under it */
-function placeToon(){const t=$('#toon'),h=$('h1'),l3=$('h1 .ln:nth-child(3)'),sp=l3.firstElementChild;if(!t)return;h.style.paddingBottom='';t.style.height='';const st=$('#stk');if(st)st.style.top='';
+function placeToon(){const t=$('#toon'),h=$('h1'),l3=$('h1 .ln:nth-child(3)'),sp=l3.firstElementChild;if(!t)return;h.style.paddingBottom='';
  const rg=document.createRange();rg.selectNodeContents(sp);const tw=rg.getBoundingClientRect().width,fs=parseFloat(getComputedStyle(h).fontSize),hr=h.getBoundingClientRect();
- const wide=innerWidth>1099;
- if(wide&&st){/* desktop: character in the middle (bigger), three videos on the right at the same height */
-  const sr=st.getBoundingClientRect(),minL=tw+fs*.1,room=sr.left-hr.left-fs*.08-minL;
-  let th=Math.min(fs*2.45,room*.75);t.style.height=th+'px';const tW=th*4/3;
-  const mid=innerWidth/2-hr.left-tW/2;t.style.left=Math.max(minL,Math.min(mid,sr.left-hr.left-fs*.08-tW))+'px';
-  const top=l3.offsetTop-fs*.35;t.style.top=top+'px';
-  const hero=$('.hero').getBoundingClientRect(),tTop=hr.top-hero.top+top,sh=sr.height;st.style.top=Math.max(tTop+(th-sh)/2,hr.top-hero.top+l3.offsetTop-fs*.9)+'px';
-  const sb=st.getBoundingClientRect().bottom+40-hr.top,over=Math.max(top+th,sb)-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px';return}
- t.style.left=(tw+fs*.1)+'px';t.style.top=(l3.offsetTop-fs*.05)+'px';
- const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}
+ const ph=innerWidth>1099?$('#pitch').getBoundingClientRect():null;
+ t.style.left=Math.max(tw+fs*.1,ph?ph.right-hr.left+fs*.12:0)+'px';t.style.top=(l3.offsetTop-fs*.05)+'px';
+ if(innerWidth<=1099){const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}}
 placeToon();addEventListener('resize',placeToon);document.fonts&&document.fonts.ready.then(placeToon);
 
 /* green-screen cutout: draw the character video to a canvas and make the green see-through */
