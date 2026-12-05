@@ -424,6 +424,17 @@ a:hover>.ic .pb{opacity:1;scale:1}
 #cs .cv .cc .nm{font-size:clamp(3rem,9vw,9.5rem)}
 #cs .cv .cc .fx{width:52%}
 @media(max-width:760px){.cc .hd span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cc .fx{width:90%;right:5%;top:11%;bottom:27%}.cc .fx img{top:0;height:100%}.csi .cc .ft{display:none}.csi .cc .nm{bottom:14px}#cs .cv .cc .nm{bottom:calc(58px + .14em)}}
+/* keep the posters above the name, so the name never sits on top of them */
+.cc .nm{font-size:clamp(2.2rem,4.8vw,5.2rem)}
+.cc .fx{left:12%;right:12%;width:auto;top:46px;bottom:calc(54px + clamp(2.2rem,4.8vw,5.2rem))}
+.cc .fx img{top:0;height:100%}
+.cc .fx{left:24%;right:24%}
+.cc .nm{display:flex;align-items:center;gap:.22em}
+.cc .nm .cf{width:.92em;height:.92em;margin:0;border-width:2px;flex:none}
+.cc .nm .lg-openai{width:.92em;height:.92em;flex:none}
+#cs .cv .cc .nm{font-size:clamp(3rem,7vw,7.5rem)}
+#cs .cv .cc .fx{left:22%;right:22%;width:auto;top:56px;bottom:calc(70px + clamp(3rem,7vw,7.5rem))}
+@media(max-width:760px){.csi .cc .fx{left:8%;right:8%;top:42px;bottom:calc(28px + clamp(2.2rem,4.8vw,5.2rem))}#cs .cv .cc .fx{left:8%;right:8%;bottom:calc(76px + clamp(3rem,7vw,7.5rem))}}
 #cs .eds a{grid-template-columns:52px 64px minmax(0,1fr) 130px;align-items:center}
 #cs .eds a img{width:64px;height:80px;object-fit:cover;border-radius:2px}
 @media(max-width:760px){#cs .eds a{grid-template-columns:44px minmax(0,1fr) 60px;gap:14px}#cs .eds a>span:first-child{display:none}#cs .eds a img{width:44px;height:55px}}
@@ -450,13 +461,13 @@ a:hover>.ic .pb{opacity:1;scale:1}
 .card .ic{border-radius:30px;overflow:hidden}
 .stk .sc{border-radius:30px}
 .fr,.cc{border-radius:40px;overflow:hidden}
-.cc .fx img{border-radius:20px}
+.cc .fx img{border-radius:14px}
 .pr .tag{border-radius:22px}
 .reel-f{border-radius:36px;overflow:hidden}
 .vp-f,#cs .eds img,#cs .fx img,.ohd img{border-radius:26px}
 .mos a,.mos img{border-radius:22px}
 @media(max-width:700px){.fr,.cc{border-radius:30px}.card .ic,.stk .sc{border-radius:24px}.rib-t a{border-radius:18px}}
-@supports (corner-shape:squircle){.rib-t a,.card .ic,.stk .sc,.fr,.cc,.cc .fx img,.pr .tag,.reel-f,.vp-f,#cs .eds img,#cs .fx img,.ohd img,.mos a,.mos img{corner-shape:squircle}
+@supports (corner-shape:squircle){.cc .fx img{border-radius:22px!important}.rib-t a,.card .ic,.stk .sc,.fr,.cc,.cc .fx img,.pr .tag,.reel-f,.vp-f,#cs .eds img,#cs .fx img,.ohd img,.mos a,.mos img{corner-shape:squircle}
  .rib-t a,.mos a,.mos img,.pr .tag{border-radius:34px}.card .ic,.stk .sc{border-radius:46px}.fr,.cc{border-radius:60px}.cc .fx img{border-radius:30px}.reel-f{border-radius:54px}.vp-f,#cs .eds img,#cs .fx img,.ohd img{border-radius:40px}
  @media(max-width:700px){.fr,.cc{border-radius:46px}.card .ic,.stk .sc{border-radius:38px}.rib-t a{border-radius:28px}}}
 </style>
