@@ -81,13 +81,28 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .hero{position:relative}
 /* hero: minimal 3D shapes in the empty space */
 .o3{position:absolute;pointer-events:none;z-index:0}
-.o3.sp{left:53%;top:12%;width:clamp(40px,4.6vw,74px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#f6dcd2 10%,#e8664a 42%,#a8321a 76%,#5e1a0c 100%);box-shadow:0 34px 40px -22px rgba(110,35,15,.55);animation:fl 8s ease-in-out infinite}
-.o3.rg{left:47%;top:57%;width:clamp(70px,7.4vw,124px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 40%,#7d776b 41%,#d9d4c8 47%,#fff 51%,#cbc5b8 56%,#6f695e 61%,transparent 62%);transform:perspective(600px) rotateX(64deg) rotateZ(0);animation:spin 14s linear infinite;filter:drop-shadow(0 18px 14px rgba(19,18,17,.22))}
-.o3.cp{left:34%;top:9%;width:clamp(22px,2.1vw,36px);height:clamp(60px,5.6vw,96px);border-radius:99px;background:linear-gradient(90deg,#3a3834,#8a857a 28%,#1d1c1a 62%,#0e0d0c);rotate:-28deg;box-shadow:12px 26px 30px -14px rgba(19,18,17,.4);animation:fl 9s ease-in-out -3s infinite}
-.o3.dt{left:63%;top:62%;width:clamp(12px,1.1vw,18px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a857a,#131211 70%);animation:fl 6s ease-in-out -2s infinite}
+.o3 svg{width:100%;height:100%;display:block;overflow:visible}
+/* play button */
+.o3.sp{left:53%;top:12%;width:clamp(44px,4.8vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#f6dcd2 10%,#e8664a 42%,#a8321a 76%,#5e1a0c 100%);box-shadow:0 34px 40px -22px rgba(110,35,15,.55);animation:fl 8s ease-in-out infinite}
+.o3.sp::after{content:"";position:absolute;left:38%;top:30%;width:34%;height:40%;background:linear-gradient(135deg,#fff,#f3e6de);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+/* clapperboard that snaps shut */
+.o3.cp{left:33%;top:7%;width:clamp(46px,4.6vw,74px);aspect-ratio:64/60;rotate:-12deg;filter:drop-shadow(10px 22px 18px rgba(19,18,17,.3));animation:fl 9s ease-in-out -3s infinite}
+.o3.cp .arm{transform-box:view-box;transform-origin:4px 21px;animation:clap 4.5s ease-in-out infinite}
+@keyframes clap{0%,70%,100%{rotate:0deg}78%,86%{rotate:-24deg}90%{rotate:0deg}}
+/* film reel, spinning in perspective */
+.o3.rg{left:47%;top:56%;width:clamp(64px,6.4vw,108px);aspect-ratio:1;filter:drop-shadow(0 18px 16px rgba(19,18,17,.28))}
+.o3.rg svg{transform:perspective(500px) rotateY(28deg) rotateX(14deg);animation:reel 9s linear infinite}
+@keyframes reel{to{transform:perspective(500px) rotateY(28deg) rotateX(14deg) rotateZ(360deg)}}
+/* keyframe diamond */
+.o3.dt{left:63%;top:62%;width:clamp(16px,1.5vw,24px);aspect-ratio:1;border-radius:3px;rotate:45deg;background:linear-gradient(135deg,#f6dcd2,#e8664a 45%,#8f2a14);box-shadow:4px 10px 14px -4px rgba(110,35,15,.45);animation:fl 6s ease-in-out -2s infinite}
+/* mini timeline with a moving playhead */
+.o3.tl{left:61%;top:13%;width:clamp(120px,11vw,180px);height:16px;display:flex;gap:3px;padding:3px;border-radius:5px;background:linear-gradient(#fbfaf7,#e2ddd2);box-shadow:0 14px 22px -12px rgba(19,18,17,.35),inset 0 1px 0 #fff;animation:fl 10s ease-in-out -5s infinite}
+.o3.tl i{width:var(--w);border-radius:2px;background:linear-gradient(color-mix(in srgb,var(--c) 75%,#fff),var(--c))}
+.o3.tl b{position:absolute;top:-5px;bottom:-5px;left:6%;width:2px;background:var(--acc);border-radius:2px;animation:ph 5s linear infinite}
+.o3.tl b::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:6px;background:var(--acc);clip-path:polygon(0 0,100% 0,50% 100%)}
+@keyframes ph{to{left:94%}}
 @keyframes fl{50%{translate:0 -14px}}
-@keyframes spin{to{transform:perspective(600px) rotateX(64deg) rotateZ(360deg)}}
-@media(max-width:1099px){.o3.rg,.o3.cp{display:none}.o3.sp{left:auto;right:7%;top:96px;width:38px}.o3.dt{left:auto;right:24%;top:150px}}
+@media(max-width:1099px){.o3.rg,.o3.cp,.o3.tl{display:none}.o3.sp{left:auto;right:7%;top:96px;width:40px}.o3.dt{left:auto;right:10%;top:156px}}
 .hero>*:not(.o3){position:relative;z-index:1}.hero>.stk{position:absolute}
 /* hero: Hiten as an animated character, standing next to "creators." */
 h1{position:relative}
@@ -440,7 +455,11 @@ a:hover>.ic .pb{opacity:1;scale:1}
 
 <main>
 <header class="hero px" id="top">
- <span class="o3 sp" aria-hidden="true"></span><span class="o3 rg" aria-hidden="true"></span><span class="o3 cp" aria-hidden="true"></span><span class="o3 dt" aria-hidden="true"></span>
+ <span class="o3 sp" aria-hidden="true"></span>
+ <span class="o3 cp" aria-hidden="true"><svg viewBox="0 0 64 60"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3834"/><stop offset="1" stop-color="#0e0d0c"/></linearGradient></defs><rect x="4" y="22" width="56" height="36" rx="4" fill="url(#cb)"/><path d="M10 32h44M10 41h30" stroke="#5d594f" stroke-width="2" stroke-linecap="round"/><rect x="44" y="38" width="10" height="10" rx="2" fill="#c0391b"/><g class="arm"><rect x="4" y="11" width="56" height="10" rx="3" fill="#1b1a18"/><path d="M12 11l-6 10M24 11l-6 10M36 11l-6 10M48 11l-6 10M60 11l-6 10" stroke="#f0ede6" stroke-width="4"/></g><rect x="4" y="20" width="56" height="3" fill="#0e0d0c"/></svg></span>
+ <span class="o3 rg" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="rl" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfc9bc"/><stop offset="1" stop-color="#6f695e"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#rl)"/><circle cx="50" cy="50" r="44" fill="none" stroke="#8f897d" stroke-width="1"/><g fill="#f0ede6" stroke="#8f897d" stroke-width="1"><circle cx="50" cy="24" r="11"/><circle cx="74.7" cy="42" r="11"/><circle cx="65.3" cy="71" r="11"/><circle cx="34.7" cy="71" r="11"/><circle cx="25.3" cy="42" r="11"/></g><circle cx="50" cy="50" r="7" fill="#3a3834"/><circle cx="50" cy="50" r="2.5" fill="#f0ede6"/></svg></span>
+ <span class="o3 dt" aria-hidden="true"></span>
+ <span class="o3 tl" aria-hidden="true"><i style="--w:38%;--c:#c0391b"></i><i style="--w:24%;--c:#3a3834"></i><i style="--w:30%;--c:#8f897d"></i><b></b></span>
  <div class="meta fade"><span class="lbl" id="kick">Video editor &amp; creative lead</span><span class="lbl">Delhi NCR, India</span></div>
  <h1><span class="ln" style="--i:0"><span>The edit behind</span></span><span class="ln" style="--i:1"><span><em>India's</em> biggest</span></span><span class="ln" style="--i:2"><span>creators.</span></span><span class="toon" id="toon" aria-hidden="true"><span class="tb">Hi, I'm Hiten</span><span class="ph"><img src="me/hiten.jpg" alt="" width="480" height="480" decoding="async"></span><span class="wv">👋</span></span></h1>
  <div class="hrow fade">
