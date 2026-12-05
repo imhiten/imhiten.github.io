@@ -75,16 +75,23 @@ nav .r{display:flex;gap:28px;font-size:14px;align-items:center}
 /* hero */
 .hero{padding-top:clamp(116px,17vh,170px);padding-bottom:7vh}
 .hero .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(3.2rem,10.6vw,11.4rem);line-height:.9;letter-spacing:-.035em;margin:4vh 0 4.5vh}
+h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:clamp(3.6rem,12vw,13rem);line-height:.9;letter-spacing:-.035em;margin:4vh 0 4.5vh}
 .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.22em}
 /* hero: optional portrait inside the headline */
 .hero{position:relative}
 /* hero: minimal 3D shapes in the empty space */
 .o3{position:absolute;pointer-events:none;z-index:0}
 .o3 svg{width:100%;height:100%;display:block;overflow:visible}
-/* play button */
-.o3.sp{left:53%;top:12%;width:clamp(44px,4.8vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#f6dcd2 10%,#e8664a 42%,#a8321a 76%,#5e1a0c 100%);box-shadow:0 34px 40px -22px rgba(110,35,15,.55);animation:fl 8s ease-in-out infinite}
-.o3.sp::after{content:"";position:absolute;left:38%;top:30%;width:34%;height:40%;background:linear-gradient(135deg,#fff,#f3e6de);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+/* 3D YouTube button with a soft glow */
+.o3.sp{left:53%;top:108px;width:clamp(58px,5.4vw,88px);aspect-ratio:1.42;border-radius:26%/36%;background:linear-gradient(165deg,#ff7a6e 0%,#ff2a1f 30%,#e00000 62%,#9c0000 100%);transform:perspective(400px) rotateY(-16deg) rotateX(10deg);animation:fl 8s ease-in-out infinite,ytg 3.4s ease-in-out infinite alternate}
+.o3.sp::before{content:"";position:absolute;left:9%;right:9%;top:6%;height:42%;border-radius:40% 40% 50% 50%/60% 60% 40% 40%;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0))}
+.o3.sp::after{content:"";position:absolute;left:40%;top:28%;width:25%;height:44%;background:linear-gradient(135deg,#fff,#f2e9e6);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 2px 2px rgba(90,0,0,.35))}
+@keyframes ytg{from{box-shadow:inset 0 3px 2px rgba(255,255,255,.5),inset 0 -6px 10px rgba(70,0,0,.45),0 0 18px 2px rgba(255,40,30,.35),0 26px 30px -16px rgba(120,0,0,.55)}to{box-shadow:inset 0 3px 2px rgba(255,255,255,.5),inset 0 -6px 10px rgba(70,0,0,.45),0 0 38px 10px rgba(255,40,30,.5),0 26px 30px -16px rgba(120,0,0,.55)}}
+/* 3D Instagram logo with a soft glow */
+.o3.ig{left:77%;top:655px;width:clamp(50px,4.6vw,76px);aspect-ratio:1;border-radius:28%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 6%,#fd5949 45%,#d6249f 62%,#285aeb 92%);transform:perspective(400px) rotateY(18deg) rotateX(12deg) rotate(-6deg);animation:fl 9s ease-in-out -4s infinite,igg 3.8s ease-in-out -1s infinite alternate}
+.o3.ig::before{content:"";position:absolute;left:8%;right:8%;top:5%;height:40%;border-radius:40% 40% 50% 50%/60% 60% 40% 40%;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0));z-index:1}
+.o3.ig svg{position:absolute;inset:18%;width:64%;height:64%;filter:drop-shadow(0 2px 2px rgba(60,0,60,.3))}
+@keyframes igg{from{box-shadow:inset 0 3px 2px rgba(255,255,255,.45),inset 0 -6px 10px rgba(60,0,80,.35),0 0 18px 2px rgba(214,36,159,.3),0 24px 28px -16px rgba(90,0,90,.5)}to{box-shadow:inset 0 3px 2px rgba(255,255,255,.45),inset 0 -6px 10px rgba(60,0,80,.35),0 0 38px 10px rgba(214,36,159,.45),0 24px 28px -16px rgba(90,0,90,.5)}}
 /* clapperboard that snaps shut */
 .o3.cp{left:33%;top:7%;width:clamp(46px,4.6vw,74px);aspect-ratio:64/60;rotate:-12deg;filter:drop-shadow(10px 22px 18px rgba(19,18,17,.3));animation:fl 9s ease-in-out -3s infinite}
 .o3.cp .arm{transform-box:view-box;transform-origin:4px 21px;animation:clap 4.5s ease-in-out infinite}
@@ -102,8 +109,8 @@ h1{font-family:'Newsreader','Instrument Serif',serif;font-weight:400;font-size:c
 .o3.tl b::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:6px;background:var(--acc);clip-path:polygon(0 0,100% 0,50% 100%)}
 @keyframes ph{to{left:94%}}
 @keyframes fl{50%{translate:0 -14px}}
-@media(max-width:1099px){.o3.sp{left:auto;right:7%;top:96px;width:40px}.o3.dt{left:auto;right:10%;top:156px}.o3.tl{left:var(--px);top:100px;width:110px;height:14px}.o3.cp{left:auto;right:5%;top:232px;width:42px}.o3.rg{left:7%;top:405px;width:56px}}
-@media(min-width:701px) and (max-width:1099px){.o3.sp{right:12%;top:200px;width:48px}.o3.cp{right:4%;top:270px;width:52px}.o3.dt{right:22%;top:320px}.o3.rg{left:8%;top:540px;width:72px}.o3.tl{width:140px}}
+@media(max-width:1099px){.o3.sp{left:auto;right:6%;top:98px;width:50px}.o3.ig{left:150px;top:90px;width:38px}.o3.dt{left:auto;right:10%;top:156px}.o3.tl{left:var(--px);top:100px;width:110px;height:14px}.o3.cp{left:auto;right:5%;top:232px;width:42px}.o3.rg{left:7%;top:405px;width:56px}}
+@media(min-width:701px) and (max-width:1099px){.o3.sp{right:12%;top:200px;width:60px}.o3.ig{left:auto;right:26%;top:226px;width:50px}.o3.cp{right:4%;top:270px;width:52px}.o3.dt{right:22%;top:320px}.o3.rg{left:8%;top:540px;width:72px}.o3.tl{width:140px}}
 .hero>*:not(.o3){position:relative;z-index:1}.hero>.stk{position:absolute}
 /* hero: Hiten as an animated character, standing next to "creators." */
 h1{position:relative}
@@ -118,7 +125,7 @@ h1{position:relative}
 @keyframes wv{0%,58%,100%{rotate:0deg}64%{rotate:20deg}70%{rotate:-12deg}76%{rotate:18deg}82%{rotate:-8deg}90%{rotate:0deg}}
 .tb{position:absolute;left:66%;top:2%;white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:max(11px,.085em);letter-spacing:.02em;line-height:1;background:var(--ink);color:var(--bg);padding:.7em 1em;border-radius:99px 99px 99px 4px;animation:tb 5s ease-in-out infinite}
 @keyframes tb{0%,55%,100%{opacity:0;translate:0 6px}62%,92%{opacity:1;translate:0 0}}
-@media(max-width:700px){.toon{height:2.9em}.tb{left:58%;top:-6%}}
+@media(max-width:700px){.toon{height:2.9em}.tb{left:40%;top:-9%}}
 .me{display:inline-block;vertical-align:-.06em;height:.74em;aspect-ratio:1.45;margin:0 .1em;border-radius:99px;overflow:hidden;background:var(--line)}
 .me img,.me video{width:100%;height:100%;object-fit:cover;display:block}
 .ln>span{display:block;transform:translateY(110%);transition:transform 1.25s var(--e);transition-delay:calc(var(--i)*.1s)}
@@ -456,6 +463,7 @@ a:hover>.ic .pb{opacity:1;scale:1}
 <main>
 <header class="hero px" id="top">
  <span class="o3 sp" aria-hidden="true"></span>
+ <span class="o3 ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.2" fill="#fff" stroke="none"/></svg></span>
  <span class="o3 cp" aria-hidden="true"><svg viewBox="0 0 64 60"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3834"/><stop offset="1" stop-color="#0e0d0c"/></linearGradient></defs><rect x="4" y="22" width="56" height="36" rx="4" fill="url(#cb)"/><path d="M10 32h44M10 41h30" stroke="#5d594f" stroke-width="2" stroke-linecap="round"/><rect x="44" y="38" width="10" height="10" rx="2" fill="#c0391b"/><g class="arm"><rect x="4" y="11" width="56" height="10" rx="3" fill="#1b1a18"/><path d="M12 11l-6 10M24 11l-6 10M36 11l-6 10M48 11l-6 10M60 11l-6 10" stroke="#f0ede6" stroke-width="4"/></g><rect x="4" y="20" width="56" height="3" fill="#0e0d0c"/></svg></span>
  <span class="o3 rg" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="rl" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfc9bc"/><stop offset="1" stop-color="#6f695e"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#rl)"/><circle cx="50" cy="50" r="44" fill="none" stroke="#8f897d" stroke-width="1"/><g fill="#f0ede6" stroke="#8f897d" stroke-width="1"><circle cx="50" cy="24" r="11"/><circle cx="74.7" cy="42" r="11"/><circle cx="65.3" cy="71" r="11"/><circle cx="34.7" cy="71" r="11"/><circle cx="25.3" cy="42" r="11"/></g><circle cx="50" cy="50" r="7" fill="#3a3834"/><circle cx="50" cy="50" r="2.5" fill="#f0ede6"/></svg></span>
  <span class="o3 dt" aria-hidden="true"></span>
@@ -903,7 +911,7 @@ function placeToon(){const t=$('#toon'),h=$('h1'),l3=$('h1 .ln:nth-child(3)'),sp
  const rg=document.createRange();rg.selectNodeContents(sp);const tw=rg.getBoundingClientRect().width,fs=parseFloat(getComputedStyle(h).fontSize),hr=h.getBoundingClientRect();
  const ph=innerWidth>1099?$('#pitch').getBoundingClientRect():null;
  t.style.left=Math.max(tw+fs*.1,ph?ph.right-hr.left+fs*.12:0)+'px';t.style.top=(l3.offsetTop-fs*.05)+'px';
- if(innerWidth<=1099){const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}}
+ {const over=t.offsetTop+t.offsetHeight-h.clientHeight;if(over>0)h.style.paddingBottom=over+'px'}}
 placeToon();addEventListener('resize',placeToon);document.fonts&&document.fonts.ready.then(placeToon);
 
 /* green-screen cutout: draw the character video to a canvas and make the green see-through */
