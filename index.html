@@ -970,13 +970,14 @@ placeToon();placeO3();addEventListener('resize',()=>{placeToon();placeO3()});doc
 
 /* green-screen cutout: draw the character video to a canvas and make the green see-through */
 (function(){const v=$('.av3v'),c=$('.av3');if(!v||!c)return;const x=c.getContext('2d',{willReadFrequently:true});let on=true,last=-1;
- function key(){if(v.readyState<2)return;x.drawImage(v,0,0,c.width,c.height);const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+ function key(){if(v.readyState<2)return;x.imageSmoothingQuality='high';x.drawImage(v,0,0,c.width,c.height);const im=x.getImageData(0,0,c.width,c.height),d=im.data;
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b),k=g-m;
    if(k>28){const a=Math.max(0,Math.min(1,1-(k-28)/42));d[i+3]=a*255;d[i+1]=m+(g-m)*0.25}else if(k>0){d[i+1]=m}}
   x.putImageData(im,0,0)}
  function loop(){if(on&&v.currentTime!==last){last=v.currentTime;key()}requestAnimationFrame(loop)}
  new IntersectionObserver(e=>{on=e[0].isIntersecting;on&&!RM?v.play().catch(()=>{}):v.pause()}).observe(c);
- v.addEventListener('loadeddata',()=>{key();if(RM)v.pause()});loop()})();
+ function fit(){if(!v.videoWidth)return;const r=c.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2),w=Math.round(Math.min(v.videoWidth,Math.max(360,r.width*dp)));if(w!==c.width){c.width=w;c.height=Math.round(w*v.videoHeight/v.videoWidth);last=-1;key()}}
+ v.addEventListener('loadeddata',()=>{fit();key();if(RM)v.pause()});addEventListener('resize',fit);loop()})();
 if(ME){const ln=$('h1 .ln>span');ln.innerHTML='The edit '+(/\.(mp4|webm|mov)$/i.test(ME)?`<span class="me"><video src="${ME}" muted loop playsinline autoplay aria-hidden="true"></video></span>`:`<span class="me"><img src="${ME}" alt="Hiten Bathla"></span>`)+' behind'}
 
 /* manifesto */
